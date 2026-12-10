@@ -57,5 +57,5 @@ Abre `index.html` en el navegador o usa la extensión *Live Server* de VS Code. 
 ## 📬 Contacto
 
 - **Email:** [juan.rosero21@hotmail.com](mailto:juan.rosero21@hotmail.com) · [juan.rosero.dev@gmail.com](mailto:juan.rosero.dev@gmail.com)
-- **LinkedIn:** [linkedin.com/in/david-reyes-dev](https://www.linkedin.com/in/david-reyes-dev)
+- **LinkedIn:** [linkedin.com/in/juan-roserodev](https://www.linkedin.com/in/juan-roserodev)
 - **GitHub:** [@juan-roserodev](https://github.com/juan-roserodev)
