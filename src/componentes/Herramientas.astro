@@ -1,0 +1,17 @@
+---
+import { herramientas } from '../datos/herramientas';
+---
+
+<section class="contenedor border-linea border-t py-16 lg:py-24">
+  <h2 class="text-titulo">Con qué trabajo</h2>
+  <dl class="mt-8 grid gap-x-16 gap-y-8 lg:grid-cols-3">
+    {
+      herramientas.map(({ grupo, lista }) => (
+        <div>
+          <dt class="text-xl font-bold">{grupo}</dt>
+          <dd class="mt-2">{lista.join(', ')}.</dd>
+        </div>
+      ))
+    }
+  </dl>
+</section>

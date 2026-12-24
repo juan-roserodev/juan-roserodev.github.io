@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tu pedido | Amantti</title>
+    <meta name="description" content="Labiales, bases, delineadores, rubores y paletas. Escoge un tono y arma tu bolsa.">
+    <meta name="robots" content="noindex"><meta name="theme-color" content="#131016">
+    <link rel="icon" href="Img/icono.svg" type="image/svg+xml">
+    <link rel="preload" href="Fuentes/shrikhand.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="Css/tienda.css">
+</head>
+
+<body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+    <aside class="demostracion" aria-label="Aviso">Es una demostración: nada se cobra ni se envía. <a href="/">Volver al portafolio</a></aside>
+    <header class="barra">
+        <a class="marca" href="./">
+            <svg class="marca__mariposa" aria-hidden="true"><use href="Img/mariposa.svg#mariposa"></use></svg>
+            Amantti
+        </a>
+        <nav class="barra__enlaces" aria-label="Tienda">
+            <a class="solo-ancho" href="./#catalogo">Catálogo</a>
+            <a class="solo-ancho" href="./#videos">Videos</a>
+                                        
+                    </nav>
+        <button class="barra__bolsa" type="button" data-abrir-bolsa aria-haspopup="dialog">
+            Bolsa <span class="barra__cuenta" data-cuenta>0</span>
+        </button>
+    </header>
+
+    <main class="hoja" id="contenido">
+        <form class="pedido" id="pedido" data-envio="Suministros/crear_pedido.php">
+            <input type="hidden" name="token" value="">            <div>
+                <h1 tabindex="-1">Tu pedido</h1>
+                <ul class="pedido__lista" data-lista-bolsa></ul>
+            </div>
+
+            <div class="pedido__resumen">
+                <fieldset class="pagos">
+                    <legend>¿Cómo quieres pagar?</legend>
+                                            <label><input type="radio" name="metodo" value="Pago contra entrega" checked> Pago contra entrega</label>
+                                            <label><input type="radio" name="metodo" value="PSE" > PSE</label>
+                                    </fieldset>
+                <p class="bolsa__total"><span>Total</span> <strong data-total>$0</strong></p>
+                <p class="error" data-error role="alert" hidden></p>
+                                    <button class="boton boton--rojo" type="submit" data-confirmar>Confirmar el pedido</button>
+                            </div>
+        </form>
+
+        <section class="recibo" id="recibo" hidden>
+            <h1 tabindex="-1">Pedido <span data-numero></span> recibido</h1>
+            <p>Con el servidor, aquí queda guardado, se descuenta del inventario y lo ve quien administra la tienda.</p>
+            <a class="boton boton--rojo" href="./">Volver a la tienda</a>
+        </section>
+    </main>
+
+    <footer class="pie">
+        <p class="pie__marca">Amantti</p>
+        <p>Es una tienda de práctica: nada se cobra ni se envía. Las fotos de los productos son de sus marcas.</p>
+        <p>Hecha por <a href="https://juan-roserodev.github.io/">Juan David Rosero</a>. <a href="https://github.com/juan-roserodev/amantti-ecommerce-php">Ver el código</a></p>
+    </footer>
+
+    <!-- La bolsa: un cajón que se abre desde cualquier página de la tienda -->
+    <dialog class="bolsa" id="bolsa" aria-labelledby="titulo-bolsa">
+        <div class="bolsa__cabeza">
+            <h2 id="titulo-bolsa">Tu bolsa</h2>
+            <button type="button" class="bolsa__cerrar" data-cerrar-bolsa>Cerrar</button>
+        </div>
+        <ul class="bolsa__lista" data-lista-bolsa></ul>
+        <div class="bolsa__pie">
+            <p class="bolsa__total"><span>Total</span> <strong data-total>$0</strong></p>
+            <a class="boton boton--rojo" href="pedido.html" data-ir-a-pagar>Hacer el pedido</a>
+        </div>
+    </dialog>
+
+    <p class="oculto" role="status" data-aviso></p>
+    <script type="application/json" id="productos">{"1":{"nombre":"Labial Maybelline","precio":50000,"imagen":"Img\/labial-maybelline.webp","cantidad":10,"color":"#d6173c"},"2":{"nombre":"Labial Trendy","precio":10000,"imagen":"Img\/labial-trendy.webp","cantidad":10,"color":"#d6173c"},"3":{"nombre":"Base Chanel","precio":150000,"imagen":"Img\/base-chanel.webp","cantidad":5,"color":"#b87445"},"4":{"nombre":"Base TLM","precio":95000,"imagen":"Img\/base-tlm.webp","cantidad":10,"color":"#b87445"},"5":{"nombre":"Delineador Trendy","precio":20000,"imagen":"Img\/delineador-trendy.webp","cantidad":30,"color":"#4d78ff"},"6":{"nombre":"Delineador Samy","precio":10000,"imagen":"Img\/delineador-samy.webp","cantidad":40,"color":"#4d78ff"},"7":{"nombre":"Corrector Ruby Rose","precio":17000,"imagen":"Img\/corrector-ruby-rose.webp","cantidad":25,"color":"#8cddb8"},"8":{"nombre":"Corrector Maybelline","precio":42500,"imagen":"Img\/corrector-maybelline.webp","cantidad":15,"color":"#8cddb8"},"9":{"nombre":"Polvos sueltos Ruby Rose","precio":30000,"imagen":"Img\/polvos-ruby-rose.webp","cantidad":10,"color":"#ffd24a"},"10":{"nombre":"Polvos compactos Trendy","precio":20000,"imagen":"Img\/polvos-trendy.webp","cantidad":40,"color":"#ffd24a"},"11":{"nombre":"Pestañina Trendy","precio":15000,"imagen":"Img\/pestanina-trendy.webp","cantidad":50,"color":"#7c4df0"},"12":{"nombre":"Pestañina Maybelline","precio":60000,"imagen":"Img\/pestanina-maybelline.webp","cantidad":10,"color":"#7c4df0"},"13":{"nombre":"Rubor Maybelline","precio":30000,"imagen":"Img\/rubor-maybelline.webp","cantidad":15,"color":"#ff86b3"},"14":{"nombre":"Rubor Trendy","precio":25000,"imagen":"Img\/rubor-trendy.webp","cantidad":35,"color":"#ff86b3"},"15":{"nombre":"Paleta Nude Huda Beauty","precio":25000,"imagen":"Img\/paleta-huda.webp","cantidad":10,"color":"#f26b2e"},"16":{"nombre":"Paleta Gorgeous Me","precio":40000,"imagen":"Img\/paleta-gorgeous-me.webp","cantidad":20,"color":"#f26b2e"}}</script>
+    <script src="Js/bolsa.js"></script>
+    <script src="Js/pedido.js"></script>    <script src="Js/demo.js"></script>
+</body>
+
+</html>

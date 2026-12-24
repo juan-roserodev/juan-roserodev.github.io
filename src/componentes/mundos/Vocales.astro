@@ -1,0 +1,72 @@
+---
+/* El encriptador en miniatura: cada vocal tiene su color y, al acercarse, muestra su código. */
+const vocales = [
+  ['a', 'i', '#ff6257'],
+  ['e', 'nter', '#ffc83d'],
+  ['i', 'mes', '#3fdc97'],
+  ['o', 'ber', '#62adff'],
+  ['u', 'fat', '#ff92d6'],
+];
+---
+
+<span class="vocales" aria-hidden="true">
+  {
+    vocales.map(([vocal, resto, color], i) => (
+      <span class="vocal" style={`--color: ${color}; --i: ${i}`}>
+        <span>{vocal}</span>
+        <span class="resto">{resto}</span>
+      </span>
+    ))
+  }
+</span>
+
+<style>
+  .vocales {
+    position: absolute;
+    inset: 6.4rem 0 0;
+    display: grid;
+    grid-auto-rows: minmax(0, 1fr);
+    overflow: hidden;
+    container-type: size; /* así la letra se mide con el alto de la vitrina */
+  }
+
+  .vocal {
+    display: flex;
+    align-items: center;
+    padding-left: 1.25rem;
+    background: var(--color);
+    color: #17112b;
+    font-family: 'Letra Vocales';
+    font-size: min(17cqh, 24cqw);
+    font-weight: 900;
+    line-height: 0.6;
+    overflow: hidden;
+  }
+
+  .resto {
+    clip-path: inset(-50% 100% -50% 0);
+    transition: clip-path 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition-delay: calc(var(--i) * 45ms);
+  }
+
+  :global(.mundo:hover) .resto,
+  :global(.mundo:focus-visible) .resto {
+    clip-path: inset(-50% -10% -50% 0);
+  }
+
+  @media (width < 48rem) {
+    .vocales {
+      inset-block-start: 4.4rem;
+    }
+
+    .vocal {
+      padding-left: 0.75rem;
+      font-size: min(15cqh, 17cqw);
+    }
+
+    /* En el celular no hay cómo acercarse: los códigos se ven siempre. */
+    .resto {
+      clip-path: none;
+    }
+  }
+</style>

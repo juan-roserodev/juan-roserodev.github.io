@@ -4,23 +4,18 @@ import { perfil } from '../datos/perfil';
 const secciones = [
   { nombre: 'Proyectos', destino: '/#proyectos' },
   { nombre: 'Experiencia', destino: '/#experiencia' },
-  // En un celular angosto no caben los cuatro en una línea.
-  { nombre: 'Cómo trabajo', destino: '/#como-trabajo', clase: 'max-[26rem]:hidden' },
   { nombre: 'Contacto', destino: '/#contacto' },
 ];
 ---
 
-<header class="bg-cielo">
-  <div class="contenedor flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-5">
-    <a href="/" class="leading-tight">
-      <span class="block font-stretch-[115%] text-lg font-bold">{perfil.nombreCorto}</span>
-      <span class="text-suave block text-sm">{perfil.cargo}</span>
-    </a>
+<header class="bg-led text-white sobre-color">
+  <div class="contenedor flex min-h-20 flex-wrap items-center justify-between gap-x-8 py-3">
+    <a href="/" class="text-xl font-extrabold tracking-[-0.02em]">{perfil.nombreCorto}</a>
     <nav aria-label="Secciones">
-      <ul class="-mx-2 flex flex-wrap items-center gap-x-1 text-[0.98rem] font-semibold">
+      <ul class="-mx-2 flex items-center gap-x-1 font-semibold sm:gap-x-3">
         {
-          secciones.map(({ nombre, destino, clase }) => (
-            <li class={clase}>
+          secciones.map(({ nombre, destino }) => (
+            <li>
               <a href={destino} class="flex min-h-11 items-center px-2 decoration-2 underline-offset-4 hover:underline">
                 {nombre}
               </a>

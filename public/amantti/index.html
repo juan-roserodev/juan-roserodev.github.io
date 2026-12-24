@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Amantti | Maquillaje para todos los tonos</title>
+    <meta name="description" content="Labiales, bases, delineadores, rubores y paletas. Escoge un tono y arma tu bolsa.">
+    <meta name="robots" content="noindex"><meta name="theme-color" content="#131016">
+    <link rel="icon" href="Img/icono.svg" type="image/svg+xml">
+    <link rel="preload" href="Fuentes/shrikhand.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="Css/tienda.css">
+</head>
+
+<body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+    <aside class="demostracion" aria-label="Aviso">Es una demostración: nada se cobra ni se envía. <a href="/">Volver al portafolio</a></aside>
+    <header class="barra">
+        <a class="marca" href="./">
+            <svg class="marca__mariposa" aria-hidden="true"><use href="Img/mariposa.svg#mariposa"></use></svg>
+            Amantti
+        </a>
+        <nav class="barra__enlaces" aria-label="Tienda">
+            <a class="solo-ancho" href="./#catalogo">Catálogo</a>
+            <a class="solo-ancho" href="./#videos">Videos</a>
+                                        
+                    </nav>
+        <button class="barra__bolsa" type="button" data-abrir-bolsa aria-haspopup="dialog">
+            Bolsa <span class="barra__cuenta" data-cuenta>0</span>
+        </button>
+    </header>
+
+    <main id="contenido">
+        <!-- La portada es una paleta de sombras abierta: el espejo arriba y un godet por categoría -->
+        <section class="estuche" aria-labelledby="titulo">
+            <div class="espejo">
+                <div class="espejo__texto">
+                    <h1 id="titulo">Maquillaje para todos los tonos</h1>
+                    <p>Escoge un color de la paleta y te llevo a lo que hay.</p>
+                </div>
+                <div class="espejo__fotos" aria-hidden="true">
+                    <img class="foto-paleta" src="Img/paleta-huda.webp" width="427" height="425" alt="">
+                    <img class="foto-labial" src="Img/labial-trendy.webp" width="188" height="292" alt="">
+                    <img class="foto-polvos" src="Img/polvos-ruby-rose.webp" width="443" height="231" alt="">
+                </div>
+            </div>
+            <nav aria-label="Categorías">
+                <ul class="godets">
+                                            <li>
+                            <a class="godet" href="#categoria-1" style="--tono: #d6173c; --sobre: #ffffff">
+                                <span class="godet__polvo"><span class="godet__sello"></span></span>
+                                Labiales                            </a>
+                        </li>
+                                            <li>
+                            <a class="godet" href="#categoria-2" style="--tono: #b87445; --sobre: #131016">
+                                <span class="godet__polvo"><span class="godet__sello"></span></span>
+                                Bases                            </a>
+                        </li>
+                                            <li>
+                            <a class="godet" href="#categoria-3" style="--tono: #4d78ff; --sobre: #131016">
+                                <span class="godet__polvo"><span class="godet__sello"></span></span>
+                                Delineadores                            </a>
+                        </li>
+                                            <li>
+                            <a class="godet" href="#categoria-4" style="--tono: #8cddb8; --sobre: #131016">
+                                <span class="godet__polvo"><span class="godet__sello"></span></span>
+                                Correctores                            </a>
+                        </li>
+                                            <li>
+                            <a class="godet" href="#categoria-5" style="--tono: #ffd24a; --sobre: #131016">
+                                <span class="godet__polvo"><span class="godet__sello"></span></span>
+                                Polvos                            </a>
+                        </li>
+                                            <li>
+                            <a class="godet" href="#categoria-6" style="--tono: #7c4df0; --sobre: #ffffff">
+                                <span class="godet__polvo"><span class="godet__sello"></span></span>
+                                Pestañinas                            </a>
+                        </li>
+                                            <li>
+                            <a class="godet" href="#categoria-7" style="--tono: #ff86b3; --sobre: #131016">
+                                <span class="godet__polvo"><span class="godet__sello"></span></span>
+                                Rubores                            </a>
+                        </li>
+                                            <li>
+                            <a class="godet" href="#categoria-8" style="--tono: #f26b2e; --sobre: #131016">
+                                <span class="godet__polvo"><span class="godet__sello"></span></span>
+                                Paletas                            </a>
+                        </li>
+                                    </ul>
+            </nav>
+        </section>
+
+        <!-- El catálogo: una franja por categoría, del color de su godet -->
+        <div id="catalogo">
+                            <section class="franja" id="categoria-1" style="--tono: #d6173c; --sobre: #ffffff" aria-labelledby="nombre-1">
+                    <h2 class="franja__nombre" id="nombre-1">Labiales</h2>
+                    <ul class="franja__productos">
+                                                    <li class="producto">
+                                <img class="producto__foto" src="Img/labial-maybelline.webp" alt="" loading="lazy">
+                                <div class="producto__datos">
+                                    <h3>Labial Maybelline</h3>
+                                    <p>Tono natural y parejo, con textura cremosa.</p>
+                                    <p class="producto__precio">$50.000                                                                            </p>
+                                                                            <button class="boton" type="button" data-agregar="1" aria-label="Agregar Labial Maybelline a la bolsa">Agregar</button>
+                                                                    </div>
+                            </li>
+                                                    <li class="producto">
+                                <img class="producto__foto" src="Img/labial-trendy.webp" alt="" loading="lazy">
+                                <div class="producto__datos">
+                                    <h3>Labial Trendy</h3>
+                                    <p>Textura ultrasuave que se difumina con el dedo.</p>
+                                    <p class="producto__precio">$10.000                                                                            </p>
+                                                                            <button class="boton" type="button" data-agregar="2" aria-label="Agregar Labial Trendy a la bolsa">Agregar</button>
+                                                                    </div>
+                            </li>
+                                            </ul>
+                </section>
+                            <section class="franja" id="categoria-2" style="--tono: #b87445; --sobre: #131016" aria-labelledby="nombre-2">
+                    <h2 class="franja__nombre" id="nombre-2">Bases</h2>
+                    <ul class="franja__productos">
+                                                    <li class="producto">
+                                <img class="producto__foto" src="Img/base-chanel.webp" alt="" loading="lazy">
+                                <div class="producto__datos">
+                                    <h3>Base Chanel</h3>
+                                    <p>Tono natural y uniforme, sin efecto de máscara.</p>
+                                    <p class="producto__precio">$150.000                                                                                    <small>Quedan 5</small>
+                                                                            </p>
+                                                                            <button class="boton" type="button" data-agregar="3" aria-label="Agregar Base Chanel a la bolsa">Agregar</button>
+                                                                    </div>
+                            </li>
+                                                    <li class="producto">
+                                <img class="producto__foto" src="Img/base-tlm.webp" alt="" loading="lazy">
+                                <div class="producto__datos">
+                                    <h3>Base TLM</h3>
+                                    <p>Cobertura completa para ocultar imperfecciones.</p>
+                                    <p class="producto__precio">$95.000                                                                            </p>
+                                                                            <button class="boton" type="button" data-agregar="4" aria-label="Agregar Base TLM a la bolsa">Agregar</button>
+                                                                    </div>
+                            </li>
+                                            </ul>
+                </section>
+                            <section class="franja" id="categoria-3" style="--tono: #4d78ff; --sobre: #131016" aria-labelledby="nombre-3">
+                    <h2 class="franja__nombre" id="nombre-3">Delineadores</h2>
+                    <ul class="franja__productos">
+                                                    <li class="producto">
+                                <img class="producto__foto" src="Img/delineador-trendy.webp" alt="" loading="lazy">
+                                <div class="producto__datos">
+                                    <h3>Delineador Trendy</h3>
+                                    <p>Marcador con sello para hacer la cola del delineado.</p>
+                                    <p class="producto__precio">$20.000                                                                            </p>
+                                                                            <button class="boton" type="button" data-agregar="5" aria-label="Agregar Delineador Trendy a la bolsa">Agregar</button>
+                                                                    </div>
+                            </li>
+                                                    <li class="producto">
+                                <img class="producto__foto" src="Img/delineador-samy.webp" alt="" loading="lazy">
+                                <div class="producto__datos">
+                                    <h3>Delineador Samy</h3>
+                                    <p>Líneas precisas que realzan la forma del ojo.</p>
+                                    <p class="producto__precio">$10.000                                                                            </p>
+                                                                            <button class="boton" type="button" data-agregar="6" aria-label="Agregar Delineador Samy a la bolsa">Agregar</button>
+                                                                    </div>
+                            </li>
+                                            </ul>
+                </section>
+                            <section class="franja" id="categoria-4" style="--tono: #8cddb8; --sobre: #131016" aria-labelledby="nombre-4">
+                    <h2 class="franja__nombre" id="nombre-4">Correctores</h2>
+                    <ul class="franja__productos">
+                                                    <li class="producto">
+                                <img class="producto__foto" src="Img/corrector-ruby-rose.webp" alt="" loading="lazy">
+                                <div class="producto__datos">
+                                    <h3>Corrector Ruby Rose</h3>
+                                    <p>Cubre ojeras, manchas y cicatrices.</p>
+                                    <p class="producto__precio">$17.000                                                                            </p>
+                                                                            <button class="boton" type="button" data-agregar="7" aria-label="Agregar Corrector Ruby Rose a la bolsa">Agregar</button>
+                                                                    </div>
+                            </li>
+                                                    <li class="producto">
+                                <img class="producto__foto" src="Img/corrector-maybelline.webp" alt="" loading="lazy">
+                                <div class="producto__datos">
+                                    <h3>Corrector Maybelline</h3>
+                                    <p>Cubre ojeras e imperfecciones sin que se note.</p>
+                                    <p class="producto__precio">$42.500                                                                            </p>
+                                                                            <button class="boton" type="button" data-agregar="8" aria-label="Agregar Corrector Maybelline a la bolsa">Agregar</button>
+                                                                    </div>
+                            </li>
+                                            </ul>
+                </section>
+                            <section class="franja" id="categoria-5" style="--tono: #ffd24a; --sobre: #131016" aria-labelledby="nombre-5">
+                    <h2 class="franja__nombre" id="nombre-5">Polvos</h2>
+                    <ul class="franja__productos">
+                                                    <li class="producto">
+                                <img class="producto__foto" src="Img/polvos-ruby-rose.webp" alt="" loading="lazy">
+                                <div class="producto__datos">
+                                    <h3>Polvos sueltos Ruby Rose</h3>
+                                    <p>Controlan el brillo, fijan el maquillaje y suavizan la piel.</p>
+                                    <p class="producto__precio">$30.000                                                                            </p>
+                                                                            <button class="boton" type="button" data-agregar="9" aria-label="Agregar Polvos sueltos Ruby Rose a la bolsa">Agregar</button>
+                                                                    </div>
+                            </li>
+                                                    <li class="producto">
+                                <img class="producto__foto" src="Img/polvos-trendy.webp" alt="" loading="lazy">
+                                <div class="producto__datos">
+                                    <h3>Polvos compactos Trendy</h3>
+                                    <p>Quitan el brillo y disimulan marcas leves.</p>
+                                    <p class="producto__precio">$20.000                                                                            </p>
+                                                                            <button class="boton" type="button" data-agregar="10" aria-label="Agregar Polvos compactos Trendy a la bolsa">Agregar</button>
+                                                                    </div>
+                            </li>
+                                            </ul>
+                </section>
+                            <section class="franja" id="categoria-6" style="--tono: #7c4df0; --sobre: #ffffff" aria-labelledby="nombre-6">
+                    <h2 class="franja__nombre" id="nombre-6">Pestañinas</h2>
+                    <ul class="franja__productos">
+                                                    <li class="producto">
+                                <img class="producto__foto" src="Img/pestanina-trendy.webp" alt="" loading="lazy">
+                                <div class="producto__datos">
+                                    <h3>Pestañina Trendy</h3>
+                                    <p>Microfibras que dan volumen desde la primera pasada.</p>
+                                    <p class="producto__precio">$15.000                                                                            </p>
+                                                                            <button class="boton" type="button" data-agregar="11" aria-label="Agregar Pestañina Trendy a la bolsa">Agregar</button>
+                                                                    </div>
+                            </li>
+                                                    <li class="producto">
+                                <img class="producto__foto" src="Img/pestanina-maybelline.webp" alt="" loading="lazy">
+                                <div class="producto__datos">
+                                    <h3>Pestañina Maybelline</h3>
+                                    <p>Mucho volumen con una fórmula ligera.</p>
+                                    <p class="producto__precio">$60.000                                                                            </p>
+                                                                            <button class="boton" type="button" data-agregar="12" aria-label="Agregar Pestañina Maybelline a la bolsa">Agregar</button>
+                                                                    </div>
+                            </li>
+                                            </ul>
+                </section>
+                            <section class="franja" id="categoria-7" style="--tono: #ff86b3; --sobre: #131016" aria-labelledby="nombre-7">
+                    <h2 class="franja__nombre" id="nombre-7">Rubores</h2>
+                    <ul class="franja__productos">
+                                                    <li class="producto">
+                                <img class="producto__foto" src="Img/rubor-maybelline.webp" alt="" loading="lazy">
+                                <div class="producto__datos">
+                                    <h3>Rubor Maybelline</h3>
+                                    <p>Color natural que dura todo el día.</p>
+                                    <p class="producto__precio">$30.000                                                                            </p>
+                                                                            <button class="boton" type="button" data-agregar="13" aria-label="Agregar Rubor Maybelline a la bolsa">Agregar</button>
+                                                                    </div>
+                            </li>
+                                                    <li class="producto">
+                                <img class="producto__foto" src="Img/rubor-trendy.webp" alt="" loading="lazy">
+                                <div class="producto__datos">
+                                    <h3>Rubor Trendy</h3>
+                                    <p>Un toque de color que define los pómulos.</p>
+                                    <p class="producto__precio">$25.000                                                                            </p>
+                                                                            <button class="boton" type="button" data-agregar="14" aria-label="Agregar Rubor Trendy a la bolsa">Agregar</button>
+                                                                    </div>
+                            </li>
+                                            </ul>
+                </section>
+                            <section class="franja" id="categoria-8" style="--tono: #f26b2e; --sobre: #131016" aria-labelledby="nombre-8">
+                    <h2 class="franja__nombre" id="nombre-8">Paletas</h2>
+                    <ul class="franja__productos">
+                                                    <li class="producto">
+                                <img class="producto__foto" src="Img/paleta-huda.webp" alt="" loading="lazy">
+                                <div class="producto__datos">
+                                    <h3>Paleta Nude Huda Beauty</h3>
+                                    <p>18 tonos neutros y rosados: mates, metálicos y con brillo.</p>
+                                    <p class="producto__precio">$25.000                                                                            </p>
+                                                                            <button class="boton" type="button" data-agregar="15" aria-label="Agregar Paleta Nude Huda Beauty a la bolsa">Agregar</button>
+                                                                    </div>
+                            </li>
+                                                    <li class="producto">
+                                <img class="producto__foto" src="Img/paleta-gorgeous-me.webp" alt="" loading="lazy">
+                                <div class="producto__datos">
+                                    <h3>Paleta Gorgeous Me</h3>
+                                    <p>Tonos neutros, cálidos y vibrantes, en mate, satinado y brillante.</p>
+                                    <p class="producto__precio">$40.000                                                                            </p>
+                                                                            <button class="boton" type="button" data-agregar="16" aria-label="Agregar Paleta Gorgeous Me a la bolsa">Agregar</button>
+                                                                    </div>
+                            </li>
+                                            </ul>
+                </section>
+                    </div>
+
+        <section class="videos" id="videos" aria-labelledby="titulo-videos">
+            <div class="videos__texto">
+                <h2 id="titulo-videos">Míralo puesto</h2>
+                <p>Paso a paso, con productos del catálogo.</p>
+            </div>
+            <ul class="videos__lista">
+                                                        <li class="video">
+                        <video controls preload="none" playsinline poster="Videos/rubor.webp" aria-label="Video: El rubor, con la yema de los dedos">
+                            <source src="Videos/rubor.mp4" type="video/mp4">
+                        </video>
+                        <h3>El rubor, con la yema de los dedos</h3>
+                        <button class="boton boton--claro" type="button" data-agregar="14">Agregar Rubor Trendy</button>
+                    </li>
+                                                        <li class="video">
+                        <video controls preload="none" playsinline poster="Videos/delineado.webp" aria-label="Video: La cola del delineado, de una">
+                            <source src="Videos/delineado.mp4" type="video/mp4">
+                        </video>
+                        <h3>La cola del delineado, de una</h3>
+                        <button class="boton boton--claro" type="button" data-agregar="6">Agregar Delineador Samy</button>
+                    </li>
+                                                        <li class="video">
+                        <video controls preload="none" playsinline poster="Videos/polvos.webp" aria-label="Video: Los polvos, al final y sin arrastrar">
+                            <source src="Videos/polvos.mp4" type="video/mp4">
+                        </video>
+                        <h3>Los polvos, al final y sin arrastrar</h3>
+                        <button class="boton boton--claro" type="button" data-agregar="9">Agregar Polvos sueltos Ruby Rose</button>
+                    </li>
+                                <li class="video">
+                    <video controls preload="none" playsinline poster="Videos/look-completo.webp" aria-label="Video: el look completo, de principio a fin">
+                        <source src="Videos/look-completo.mp4" type="video/mp4">
+                    </video>
+                    <h3>El look completo, de principio a fin</h3>
+                </li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="pie">
+        <p class="pie__marca">Amantti</p>
+        <p>Es una tienda de práctica: nada se cobra ni se envía. Las fotos de los productos son de sus marcas.</p>
+        <p>Hecha por <a href="https://juan-roserodev.github.io/">Juan David Rosero</a>. <a href="https://github.com/juan-roserodev/amantti-ecommerce-php">Ver el código</a></p>
+    </footer>
+
+    <!-- La bolsa: un cajón que se abre desde cualquier página de la tienda -->
+    <dialog class="bolsa" id="bolsa" aria-labelledby="titulo-bolsa">
+        <div class="bolsa__cabeza">
+            <h2 id="titulo-bolsa">Tu bolsa</h2>
+            <button type="button" class="bolsa__cerrar" data-cerrar-bolsa>Cerrar</button>
+        </div>
+        <ul class="bolsa__lista" data-lista-bolsa></ul>
+        <div class="bolsa__pie">
+            <p class="bolsa__total"><span>Total</span> <strong data-total>$0</strong></p>
+            <a class="boton boton--rojo" href="pedido.html" data-ir-a-pagar>Hacer el pedido</a>
+        </div>
+    </dialog>
+
+    <p class="oculto" role="status" data-aviso></p>
+    <script type="application/json" id="productos">{"1":{"nombre":"Labial Maybelline","precio":50000,"imagen":"Img\/labial-maybelline.webp","cantidad":10,"color":"#d6173c"},"2":{"nombre":"Labial Trendy","precio":10000,"imagen":"Img\/labial-trendy.webp","cantidad":10,"color":"#d6173c"},"3":{"nombre":"Base Chanel","precio":150000,"imagen":"Img\/base-chanel.webp","cantidad":5,"color":"#b87445"},"4":{"nombre":"Base TLM","precio":95000,"imagen":"Img\/base-tlm.webp","cantidad":10,"color":"#b87445"},"5":{"nombre":"Delineador Trendy","precio":20000,"imagen":"Img\/delineador-trendy.webp","cantidad":30,"color":"#4d78ff"},"6":{"nombre":"Delineador Samy","precio":10000,"imagen":"Img\/delineador-samy.webp","cantidad":40,"color":"#4d78ff"},"7":{"nombre":"Corrector Ruby Rose","precio":17000,"imagen":"Img\/corrector-ruby-rose.webp","cantidad":25,"color":"#8cddb8"},"8":{"nombre":"Corrector Maybelline","precio":42500,"imagen":"Img\/corrector-maybelline.webp","cantidad":15,"color":"#8cddb8"},"9":{"nombre":"Polvos sueltos Ruby Rose","precio":30000,"imagen":"Img\/polvos-ruby-rose.webp","cantidad":10,"color":"#ffd24a"},"10":{"nombre":"Polvos compactos Trendy","precio":20000,"imagen":"Img\/polvos-trendy.webp","cantidad":40,"color":"#ffd24a"},"11":{"nombre":"Pestañina Trendy","precio":15000,"imagen":"Img\/pestanina-trendy.webp","cantidad":50,"color":"#7c4df0"},"12":{"nombre":"Pestañina Maybelline","precio":60000,"imagen":"Img\/pestanina-maybelline.webp","cantidad":10,"color":"#7c4df0"},"13":{"nombre":"Rubor Maybelline","precio":30000,"imagen":"Img\/rubor-maybelline.webp","cantidad":15,"color":"#ff86b3"},"14":{"nombre":"Rubor Trendy","precio":25000,"imagen":"Img\/rubor-trendy.webp","cantidad":35,"color":"#ff86b3"},"15":{"nombre":"Paleta Nude Huda Beauty","precio":25000,"imagen":"Img\/paleta-huda.webp","cantidad":10,"color":"#f26b2e"},"16":{"nombre":"Paleta Gorgeous Me","precio":40000,"imagen":"Img\/paleta-gorgeous-me.webp","cantidad":20,"color":"#f26b2e"}}</script>
+    <script src="Js/bolsa.js"></script>
+        <script src="Js/demo.js"></script>
+</body>
+
+</html>

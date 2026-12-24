@@ -1,0 +1,174 @@
+---
+/* El teléfono de Mi plata: cada billete abre una pantalla de la app. */
+import { Image } from 'astro:assets';
+import bolsillos from '../imagenes/mi-plata-bolsillos.png';
+import gastos from '../imagenes/mi-plata-gastos.png';
+import inicio from '../imagenes/mi-plata-inicio.png';
+import tarjeta from '../imagenes/mi-plata-tarjeta.png';
+
+const pantallas = [
+  {
+    id: 'inicio',
+    nombre: 'Inicio',
+    billete: '#17734a',
+    imagen: inicio,
+    alt: 'Inicio de Mi plata: una billetera con billetes de 100, 50, 20 y 2 mil, $694.100 libres para gastar y un semáforo en verde.',
+  },
+  {
+    id: 'gastos',
+    nombre: 'Gastos',
+    billete: '#6a45a0',
+    imagen: gastos,
+    alt: 'Gastos del mes por categoría: comida en amarillo, ropa en verde y domicilios en rojo porque se pasó del tope.',
+  },
+  {
+    id: 'bolsillos',
+    nombre: 'Bolsillos',
+    billete: '#be4f14',
+    imagen: bolsillos,
+    alt: 'Dos bolsillos de jean con billetes adentro: Moto con $128.000 y Tarjeta con $200.000.',
+  },
+  {
+    id: 'tarjeta',
+    nombre: 'Tarjeta',
+    billete: '#2465ae',
+    imagen: tarjeta,
+    alt: 'Tarjeta de crédito con $420.000 de deuda, el extracto del 19 de diciembre y las compras nuevas.',
+  },
+];
+---
+
+<div class="pantallas">
+  <fieldset>
+    <legend>Mira la app por dentro</legend>
+    {
+      pantallas.map((pantalla, i) => (
+        <label style={`--billete: ${pantalla.billete}`}>
+          <input type="radio" name="pantalla" value={pantalla.id} checked={i === 0} />
+          <span>{pantalla.nombre}</span>
+        </label>
+      ))
+    }
+  </fieldset>
+  <div class="telefono">
+    {
+      pantallas.map((pantalla, i) => (
+        <Image
+          src={pantalla.imagen}
+          alt={pantalla.alt}
+          width={340}
+          densities={[1, 1.5, 2]}
+          quality={82}
+          loading={i === 0 ? 'eager' : 'lazy'}
+          data-pantalla={pantalla.id}
+        />
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .pantallas {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(8rem, 12rem) minmax(0, 21rem);
+    gap: clamp(1.25rem, 3vw, 3.5rem);
+    align-items: center;
+    justify-content: center;
+    padding: clamp(2.5rem, 5vw, 4.5rem) 1.25rem;
+    color: #ffffff;
+  }
+
+  fieldset {
+    display: grid;
+    gap: 0.7rem;
+  }
+
+  legend {
+    margin-bottom: 0.9rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  /* El radio sigue ahí para el teclado y los lectores de pantalla; lo que se ve es el billete. */
+  label {
+    position: relative;
+    display: block;
+    padding: 0.7rem 1rem;
+    border-radius: 6px;
+    background: var(--billete);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4);
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.25s;
+  }
+
+  input {
+    position: absolute;
+    opacity: 0;
+  }
+
+  label:hover,
+  label:has(:checked) {
+    transform: translateX(0.5rem);
+  }
+
+  label:has(:checked) {
+    box-shadow: 0 0 0 3px #ffffff;
+  }
+
+  label:has(:focus-visible) {
+    outline: 3px solid #ffb51f;
+    outline-offset: 5px;
+  }
+
+  .telefono {
+    position: relative;
+    aspect-ratio: 390 / 844;
+    overflow: hidden;
+    border: 9px solid #050b1c;
+    border-radius: 2.6rem;
+    outline: 1.5px solid #50639a;
+  }
+
+  .telefono :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    visibility: hidden;
+  }
+
+  .pantallas:has([value='inicio']:checked) :global([data-pantalla='inicio']),
+  .pantallas:has([value='gastos']:checked) :global([data-pantalla='gastos']),
+  .pantallas:has([value='bolsillos']:checked) :global([data-pantalla='bolsillos']),
+  .pantallas:has([value='tarjeta']:checked) :global([data-pantalla='tarjeta']) {
+    visibility: visible;
+  }
+
+  @media (width < 40rem) {
+    .pantallas {
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: center;
+    }
+
+    fieldset {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      width: 100%;
+    }
+
+    legend {
+      margin-bottom: 0.6rem;
+    }
+
+    label:hover,
+    label:has(:checked) {
+      transform: none;
+    }
+
+    .telefono {
+      width: min(100%, 19rem);
+    }
+  }
+</style>

@@ -7,20 +7,29 @@ export interface Cargo {
   logros: string[];
 }
 
+/** El trabajo en el SENA va aparte porque tiene su propia sección. */
+export const sena = {
+  cargo: 'Programador full stack junior',
+  empresa: 'SENA, Fábrica de Software del Centro de Electricidad y Automatización Industrial',
+  desde: ['Ago 2026', '2026-08'],
+  hasta: ['Dic 2026', '2026-12'],
+  logros: [
+    'Migré las pantallas de ingreso, consultas, panel por perfil, usuarios, fichas y certificación.',
+    'Soy autor de 24 pull requests con revisión, en un equipo de dos desarrolladores que ya fusionó 30.',
+    'Implementé la autorización por perfil en un middleware, con pruebas para los 12 roles del sistema.',
+    'Agregué reglas de negocio en servicios y modelos, como las validaciones de una carga masiva desde Excel.',
+  ],
+  /** Antes y ahora del sistema. */
+  cambios: [
+    ['Laravel 5', 'Laravel 13'],
+    ['Bootstrap 4', 'April UI y Tailwind CSS'],
+    ['Pensado para computador', '23 pantallas que caben en el celular'],
+    ['44 pruebas automatizadas', 'Casi 1.000, con 91 % de cobertura'],
+  ],
+  pruebas: { antes: 44, ahora: 990 },
+};
+
 export const experiencia: Cargo[] = [
-  {
-    cargo: 'Programador full stack junior',
-    empresa: 'SENA, Fábrica de Software del Centro de Electricidad y Automatización Industrial',
-    desde: ['Ago 2026', '2026-08'],
-    hasta: ['Dic 2026', '2026-12'],
-    logros: [
-      'Pasé a Laravel 13 las interfaces de un sistema institucional de certificación: ingreso, consultas, panel por perfil, usuarios, fichas y certificación.',
-      'Soy autor de 24 pull requests con code review, en un equipo de dos desarrolladores que ya fusionó 30.',
-      'Escribí y adapté pruebas con PHPUnit y Pest. La suite del proyecto pasó de 44 a casi 1.000, con 91 % de cobertura.',
-      'Implementé la autorización por perfil en un middleware, con pruebas para los 12 roles del sistema.',
-      'Agregué reglas de negocio en servicios y modelos, como las validaciones de una carga masiva desde Excel.',
-    ],
-  },
   {
     cargo: 'Agente de mesa de ayuda interna',
     empresa: 'Infomedia Service S.A.',
