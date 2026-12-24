@@ -1,0 +1,125 @@
+---
+/* La migración del SENA contada como un diff: lo que salió y lo que entró. */
+const cambios = [
+  ['Laravel 5', 'Laravel 13'],
+  ['Bootstrap 4', 'April UI y Tailwind CSS'],
+  ['44 pruebas automatizadas', 'Casi 1.000 pruebas'],
+  ['Pensado para computador', '23 pantallas que caben en el celular'],
+];
+---
+
+<div class="cambios">
+  <h2 class="sr-only">El sistema del SENA, antes y después</h2>
+  <ul>
+    {
+      cambios.map(([antes, ahora], i) => (
+        <li>
+          <p class="antes">
+            <span class="signo" aria-hidden="true">
+              −
+            </span>
+            <span class="sr-only">Antes: </span>
+            {antes}
+          </p>
+          <p class="ahora" style={`--orden: ${i}`}>
+            <span class="signo" aria-hidden="true">
+              +
+            </span>
+            <span class="sr-only">Ahora: </span>
+            {ahora}
+          </p>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="nota">El sistema del SENA, antes y después. Lo hicimos entre dos desarrolladores, de agosto a diciembre de 2026.</p>
+</div>
+
+<style>
+  .cambios {
+    display: flex;
+    flex-direction: column;
+    background: var(--color-antes);
+    color: var(--color-antes-tinta);
+  }
+
+  ul {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  li {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  .antes,
+  .ahora {
+    display: flex;
+    align-items: center;
+    padding-inline: 1.25rem;
+    text-wrap: balance;
+  }
+
+  .antes {
+    padding-block: 0.7rem;
+    font-size: 1.2rem;
+    font-stretch: 85%;
+  }
+
+  /* Lo nuevo entra más ancho y más firme: la misma letra, puesta al día. */
+  .ahora {
+    flex: 1;
+    padding-block: 1rem;
+    background: var(--color-ahora);
+    color: var(--color-ahora-tinta);
+    font-size: clamp(1.5rem, 1.1rem + 1.35vw, 2.15rem);
+    font-stretch: 118%;
+    font-weight: 750;
+    letter-spacing: -0.012em;
+    line-height: 1.08;
+  }
+
+  .signo {
+    flex: none;
+    width: 1.5em;
+    font-stretch: 100%;
+    font-weight: 500;
+  }
+
+  .antes .signo {
+    width: calc(1.5 * clamp(1.5rem, 1.1rem + 1.35vw, 2.15rem));
+  }
+
+  .nota {
+    padding: 0.8rem 1.25rem;
+    font-size: 0.95rem;
+  }
+
+  @media (width >= 64rem) {
+    .antes,
+    .ahora,
+    .nota {
+      padding-inline: 2rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ahora {
+      animation: entrar 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      animation-delay: calc(0.25s + var(--orden) * 0.14s);
+    }
+
+    @keyframes entrar {
+      from {
+        clip-path: inset(0 100% 0 0);
+      }
+
+      to {
+        clip-path: inset(0);
+      }
+    }
+  }
+</style>

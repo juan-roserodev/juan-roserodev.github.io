@@ -1,61 +1,68 @@
-# Portafolio personal · Juan David Rosero Reyes
+# Portafolio de Juan David Rosero
 
-Sitio web personal donde presento mi perfil, experiencia, formación y proyectos. Está construido con HTML, CSS y JavaScript puro, con diseño **Mobile First**, y se publica automáticamente con **GitHub Pages** en la raíz de mi dominio de GitHub.
+Mi página personal: qué hago, en qué he trabajado y cómo escribirme.
 
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)
-[![GitHub Pages](https://img.shields.io/github/deployments/juan-roserodev/juan-roserodev.github.io/github-pages?label=GitHub%20Pages&logo=githubpages)](https://juan-roserodev.github.io/)
+**[juan-roserodev.github.io](https://juan-roserodev.github.io/)**
 
-### 🔗 [juan-roserodev.github.io](https://juan-roserodev.github.io/)
+![La portada del portafolio](docs/captura.png)
 
-![Vista del portafolio](docs/captura.png)
+La idea del diseño es un diff, lo que se ve al revisar un pull request: en rosado lo que salió y en verde lo que entró. Así cuento la migración en la que trabajé este año.
 
----
+## Con qué está hecho
 
-## ✨ Secciones
+- **[Astro](https://astro.build)** construye páginas HTML listas. El único JavaScript que llega al navegador es el del formulario de contacto.
+- **[TypeScript](https://www.typescriptlang.org)** revisa que los datos de los proyectos y la experiencia estén completos.
+- **[Tailwind CSS 4](https://tailwindcss.com)**, con los colores y los tamaños del sitio definidos una sola vez en `src/estilos/global.css`.
+- **[Playwright](https://playwright.dev) y [axe](https://github.com/dequelabs/axe-core)** para las pruebas.
+- **GitHub Actions** revisa, construye, prueba y publica en GitHub Pages.
 
-- **Presentación** con enlaces a GitHub, LinkedIn y descarga del CV.
-- **Sobre mí**, **experiencia laboral**, **habilidades** y **hobbies**.
-- **Formación académica**: SENA, Oracle Next Education (ONE) y aprendizaje autodidacta.
-- **Proyectos** con enlace al repositorio y a la demo de cada uno.
-- **Formulario de contacto** con validación en el navegador y envío mediante FormSubmit.
+La letra es [Mona Sans](https://github.com/github/mona-sans), de GitHub, y se sirve desde el mismo sitio.
 
-## 🛠️ Stack tecnológico
-
-- **HTML5** semántico
-- **CSS3**: Flexbox, media queries, diseño Mobile First
-- **JavaScript (ES6)**: validación del formulario de contacto
-- **Font Awesome** para íconos y **SweetAlert2** para mensajes
-- **GitHub Pages** para el despliegue continuo
-
-## 🗂️ Estructura
+## Estructura
 
 ```
-juan-roserodev.github.io/
-├── index.html
-├── Css/style.css
-├── JavaScript/functions.js   # Validación del formulario de contacto
-├── img/                      # Fotos, logos y miniaturas de proyectos
-└── Resources/                # Currículum en PDF
+src/datos/          Lo que cambia seguido: datos personales, experiencia, proyectos y herramientas
+src/componentes/    Una sección de la página por archivo
+src/layouts/        El <head>: título, descripción y lo que se ve al compartir el enlace
+src/estilos/        Colores, tamaños y las piezas que se repiten
+src/imagenes/       Las capturas; Astro las convierte a WebP en varios tamaños
+public/             Se publica tal cual: hoja de vida, ícono e imagen para compartir
+pruebas/            Las pruebas del sitio
 ```
 
-## 🚀 Uso local
+## Correrlo
+
+Necesitas Node 22 y Google Chrome, que usan las pruebas.
 
 ```bash
-git clone https://github.com/juan-roserodev/juan-roserodev.github.io.git
+npm install
+npm run dev      # http://localhost:4321
 ```
 
-Abre `index.html` en el navegador o usa la extensión *Live Server* de VS Code. Cualquier cambio que se suba a la rama `main` se publica automáticamente en GitHub Pages.
+| Comando | Qué hace |
+|---|---|
+| `npm run check` | Revisa los tipos |
+| `npm run build` | Construye el sitio en `dist/` |
+| `npm test` | Prueba el sitio construido, así que va después de `build` |
 
-## ✅ Buenas prácticas aplicadas
+## Cambiar algo
 
-- Rutas relativas para imágenes y recursos, de modo que el sitio funciona igual en local y en producción.
-- Validación de los campos del formulario antes de habilitar el botón de envío.
-- Enlaces externos abiertos en una pestaña nueva.
+- **Agregar un proyecto:** súmalo a la lista `otros` en `src/datos/proyectos.ts`.
+- **Actualizar la hoja de vida:** reemplaza el PDF en `public/Resources/` sin cambiarle el nombre, así los enlaces que ya compartí siguen sirviendo.
 
-## 📬 Contacto
+Cada cambio va en una rama y entra por pull request. Al llegar a `main`, si las pruebas pasan, se publica solo.
 
-- **Email:** [juan.rosero21@hotmail.com](mailto:juan.rosero21@hotmail.com) · [juan.rosero.dev@gmail.com](mailto:juan.rosero.dev@gmail.com)
-- **LinkedIn:** [linkedin.com/in/juan-roserodev](https://www.linkedin.com/in/juan-roserodev)
-- **GitHub:** [@juan-roserodev](https://github.com/juan-roserodev)
+## Qué revisan las pruebas
+
+- Que no haya problemas de accesibilidad que axe detecte, en modo claro y oscuro.
+- Que nada se salga de la pantalla a 360, 768 y 1280 px.
+- Que los enlaces internos, la hoja de vida y la imagen para compartir existan.
+- Que el selector de Mi plata funcione con el teclado.
+- Que el formulario avise si el mensaje salió o no, sin borrar lo que la persona escribió.
+
+`overrides`, en `package.json`, sube tres dependencias internas de Astro que tenían avisos de seguridad. Se puede quitar cuando Astro las actualice.
+
+## Autor
+
+**Juan David Rosero Reyes**, desarrollador de software full stack en Cali, Colombia.
+[LinkedIn](https://www.linkedin.com/in/juan-roserodev) | [juan.rosero.dev@gmail.com](mailto:juan.rosero.dev@gmail.com)

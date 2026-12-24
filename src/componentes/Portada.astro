@@ -1,0 +1,48 @@
+---
+import { perfil } from '../datos/perfil';
+import Cambios from './Cambios.astro';
+---
+
+<section class="portada bg-cielo">
+  <div class="texto">
+    <h1 class="text-titular">Modernizo aplicaciones web sin romper lo que ya funciona.</h1>
+    <p class="mt-6 max-w-[34rem] text-xl leading-normal">
+      Soy Juan David, desarrollador full stack de Cali. Trabajo con PHP, Laravel, JavaScript y SQL, y dejo pruebas de
+      cada cambio. Lo más reciente: un sistema del SENA que pasamos de Laravel 5 a Laravel 13.
+    </p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href={perfil.hojaDeVida} class="boton boton-lleno">Ver hoja de vida</a>
+      <a href="#contacto" class="boton">Escribirme</a>
+    </div>
+    <p class="text-suave mt-6">Disponible desde enero de 2027, en Cali o remoto.</p>
+  </div>
+  <Cambios />
+</section>
+
+<style>
+  .texto {
+    width: min(100% - 2.5rem, 72rem);
+    margin-inline: auto;
+    padding-block: 2.5rem 3.5rem;
+  }
+
+  /* En pantallas anchas, el diff llega hasta el borde derecho y el texto respeta el margen. */
+  @media (width >= 64rem) {
+    .portada {
+      display: grid;
+      grid-template-columns: minmax(1.25rem, 1fr) minmax(0, 37rem) minmax(0, 35rem) minmax(0, 1fr);
+      align-items: stretch;
+    }
+
+    .texto {
+      grid-column: 2;
+      width: auto;
+      align-self: center;
+      padding: 2rem 3.5rem 4.5rem 0;
+    }
+
+    .portada > :global(.cambios) {
+      grid-column: 3 / -1;
+    }
+  }
+</style>

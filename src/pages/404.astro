@@ -1,0 +1,17 @@
+---
+import Encabezado from '../componentes/Encabezado.astro';
+import Pie from '../componentes/Pie.astro';
+import Base from '../layouts/Base.astro';
+---
+
+<Base titulo="Esta página no existe | Juan David Rosero" descripcion="La dirección que abriste no existe en este sitio.">
+  <Encabezado />
+  <main id="contenido" class="contenedor py-24">
+    <h1 class="text-titular max-w-[16ch]">Esta página no existe</h1>
+    <p class="mt-5 max-w-[34rem]">
+      Puede que la dirección haya cambiado con la versión nueva del portafolio. Desde el inicio llegas a todo.
+    </p>
+    <p class="mt-8"><a href="/" class="boton boton-lleno">Ir al inicio</a></p>
+  </main>
+  <Pie />
+</Base>
