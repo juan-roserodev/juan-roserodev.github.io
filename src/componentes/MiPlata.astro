@@ -1,0 +1,201 @@
+---
+import { Image } from 'astro:assets';
+import { miPlata } from '../datos/proyectos';
+import bolsillos from '../imagenes/mi-plata-bolsillos.png';
+import gastos from '../imagenes/mi-plata-gastos.png';
+import inicio from '../imagenes/mi-plata-inicio.png';
+import tarjeta from '../imagenes/mi-plata-tarjeta.png';
+
+// Cada pantalla lleva el color de un billete, como en la app.
+const pantallas = [
+  {
+    id: 'inicio',
+    nombre: 'Inicio',
+    detalle: 'Lo que queda libre, en billetes que salen de la billetera.',
+    billete: '#19794f',
+    imagen: inicio,
+    alt: 'Inicio de Mi plata: una billetera con billetes de 100, 50, 20 y 2 mil, $694.100 libres para gastar y un semáforo en verde.',
+  },
+  {
+    id: 'gastos',
+    nombre: 'Gastos',
+    detalle: 'En qué se fue la plata, con un semáforo por categoría.',
+    billete: '#7049ab',
+    imagen: gastos,
+    alt: 'Gastos del mes por categoría: comida en amarillo, ropa en verde y domicilios en rojo porque se pasó del tope.',
+  },
+  {
+    id: 'bolsillos',
+    nombre: 'Bolsillos',
+    detalle: 'Lo que ya tiene dueño: la moto, la tarjeta, un ahorro.',
+    billete: '#c4511b',
+    imagen: bolsillos,
+    alt: 'Dos bolsillos de jean con billetes adentro: Moto con $128.000 y Tarjeta con $200.000.',
+  },
+  {
+    id: 'tarjeta',
+    nombre: 'Tarjeta',
+    detalle: 'Qué se paga en este corte y qué queda para el siguiente.',
+    billete: '#2a6bb8',
+    imagen: tarjeta,
+    alt: 'Tarjeta de crédito con $420.000 de deuda, el extracto del 19 de diciembre y las compras nuevas.',
+  },
+];
+---
+
+<section id="proyectos" class="mi-plata bg-noche text-noche-tinta sobre-oscuro">
+  <div class="contenedor cuerpo py-16 lg:py-24">
+    <div class="max-w-[36rem]">
+      <h2 class="text-titulo max-w-[17ch]">Mi plata, una app donde la plata se ve como plata</h2>
+      <p class="mt-5">
+        La hice para cuadrar mi propio mes: qué me llega, qué debo y cuánto me queda libre de verdad. Se instala en el
+        celular, abre sin internet y es la que uso.
+      </p>
+    </div>
+
+    <div class="telefono">
+      {
+        pantallas.map((pantalla, i) => (
+          <Image
+            src={pantalla.imagen}
+            alt={pantalla.alt}
+            width={352}
+            densities={[1, 1.5, 2]}
+            quality={82}
+            loading={i === 0 ? 'eager' : 'lazy'}
+            data-pantalla={pantalla.id}
+          />
+        ))
+      }
+    </div>
+
+    <div class="max-w-[36rem]">
+      <fieldset>
+        <legend class="text-noche-suave mb-2">Elige una pantalla</legend>
+        {
+          pantallas.map((pantalla, i) => (
+            <label class="opcion" style={`--billete: ${pantalla.billete}`}>
+              <input type="radio" name="pantalla" value={pantalla.id} checked={i === 0} />
+              <span class="nombre">{pantalla.nombre}</span>
+              <span class="detalle">{pantalla.detalle}</span>
+            </label>
+          ))
+        }
+      </fieldset>
+
+      <ul class="mt-9 list-disc space-y-1.5 pl-5">
+        <li>JavaScript con módulos, sin frameworks y sin paso de compilación.</li>
+        <li>76 pruebas automatizadas revisan que las cuentas cuadren.</li>
+        <li>Copia opcional en la nube con Firebase: cada cuenta solo puede leer y escribir lo suyo.</li>
+      </ul>
+
+      <div class="mt-9 flex flex-wrap gap-3">
+        <a href={miPlata.app} class="boton border-noche-tinta bg-noche-tinta text-noche">Abrir Mi plata</a>
+        <a href={miPlata.codigo} class="boton">Ver el código</a>
+      </div>
+      <p class="text-noche-suave mt-4">Trae un ejemplo con datos inventados, para mirarla sin llenar nada.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cuerpo {
+    display: grid;
+    gap: 2.25rem 4rem;
+  }
+
+  @media (width >= 64rem) {
+    .cuerpo {
+      grid-template-columns: minmax(0, 1fr) 22rem;
+    }
+
+    .telefono {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      align-self: center;
+    }
+  }
+
+  .opcion {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    align-items: center;
+    gap: 0.25rem 1rem;
+    padding-block: 0.55rem;
+    border-top: 1px solid rgb(255 255 255 / 0.16);
+    cursor: pointer;
+  }
+
+  .opcion:last-child {
+    border-bottom: 1px solid rgb(255 255 255 / 0.16);
+  }
+
+  /* El radio sigue ahí para el teclado y los lectores de pantalla; lo que se ve es el billete. */
+  .opcion input {
+    position: absolute;
+    opacity: 0;
+  }
+
+  .nombre {
+    padding: 0.4rem 0.75rem;
+    background: var(--billete);
+    color: #ffffff;
+    font-stretch: 112%;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .detalle {
+    color: var(--color-noche-suave);
+    line-height: 1.4;
+  }
+
+  .opcion:hover .detalle,
+  .opcion:has(:checked) .detalle {
+    color: var(--color-noche-tinta);
+  }
+
+  .opcion:has(:checked) .nombre {
+    box-shadow:
+      0 0 0 2px var(--color-noche),
+      0 0 0 4px #ffffff;
+  }
+
+  .opcion:has(:focus-visible) {
+    outline: 3px solid #ffffff;
+    outline-offset: 2px;
+  }
+
+  @media (width < 30rem) {
+    .opcion {
+      grid-template-columns: 6.5rem 1fr;
+    }
+  }
+
+  .telefono {
+    position: relative;
+    width: min(100%, 22rem);
+    aspect-ratio: 390 / 844;
+    margin-inline: auto;
+    overflow: hidden;
+    border: 10px solid #050b18;
+    border-radius: 2.75rem;
+    outline: 1.5px solid #3c4d73;
+  }
+
+  .telefono :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    visibility: hidden;
+  }
+
+  .mi-plata:has([value='inicio']:checked) :global([data-pantalla='inicio']),
+  .mi-plata:has([value='gastos']:checked) :global([data-pantalla='gastos']),
+  .mi-plata:has([value='bolsillos']:checked) :global([data-pantalla='bolsillos']),
+  .mi-plata:has([value='tarjeta']:checked) :global([data-pantalla='tarjeta']) {
+    visibility: visible;
+  }
+</style>

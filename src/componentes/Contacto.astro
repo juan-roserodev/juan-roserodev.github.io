@@ -1,0 +1,121 @@
+---
+import { perfil } from '../datos/perfil';
+
+const datos = [
+  ['Correo', `mailto:${perfil.correo}`, perfil.correo],
+  ['WhatsApp', perfil.whatsapp, perfil.telefono],
+  ['LinkedIn', perfil.linkedin, 'juan-roserodev'],
+  ['GitHub', perfil.github, 'juan-roserodev'],
+];
+---
+
+<section id="contacto" class="bg-[#0b3b31] text-white sobre-oscuro">
+  <div class="contenedor grid gap-x-16 gap-y-10 py-16 lg:grid-cols-2 lg:py-24">
+    <div>
+      <h2 class="text-titulo max-w-[14ch]">¿Buscas un desarrollador? Escríbeme</h2>
+      <p class="mt-5 max-w-[30rem]">
+        Estoy disponible desde enero de 2027, en Cali o remoto, con contrato laboral o por prestación de servicios.
+      </p>
+      <dl class="mt-8 grid grid-cols-[6.5rem_minmax(0,1fr)] gap-y-2">
+        {
+          datos.map(([nombre, destino, texto]) => (
+            <>
+              <dt class="text-[#b9d8ce]">{nombre}</dt>
+              <dd>
+                <a href={destino} class="enlace break-words">
+                  {texto}
+                </a>
+              </dd>
+            </>
+          ))
+        }
+      </dl>
+    </div>
+
+    <form action={`https://formsubmit.co/${perfil.formulario}`} method="post" class="grid content-start gap-5">
+      <label>
+        Tu nombre
+        <input type="text" name="name" autocomplete="name" required maxlength="80" />
+      </label>
+      <label>
+        Tu correo
+        <input type="email" name="email" autocomplete="email" required maxlength="120" />
+      </label>
+      <label>
+        Mensaje
+        <textarea name="message" required maxlength="2000" rows="5"></textarea>
+      </label>
+      <!-- Trampa para robots: una persona no ve este campo; si llega lleno, el servicio descarta el mensaje. -->
+      <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <input type="hidden" name="_subject" value="Mensaje desde el portafolio" />
+      <input type="hidden" name="_captcha" value="false" />
+      <button type="submit" class="boton justify-self-start border-white bg-white text-[#0b3b31]">Enviar mensaje</button>
+      <p class="estado" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<style>
+  label {
+    display: grid;
+    gap: 0.35rem;
+    font-weight: 600;
+  }
+
+  label input,
+  textarea {
+    width: 100%;
+    padding: 0.7rem 0.85rem;
+    border: 2px solid #ffffff;
+    background: #ffffff;
+    color: #0b3b31;
+    font-weight: 400;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  button[disabled] {
+    opacity: 0.65;
+  }
+
+  .estado:not(:empty) {
+    padding: 0.85rem 1rem;
+    border: 2px solid currentcolor;
+  }
+</style>
+
+<script>
+  import { perfil } from '../datos/perfil';
+
+  const formulario = document.querySelector<HTMLFormElement>('#contacto form')!;
+  const boton = formulario.querySelector('button')!;
+  const estado = formulario.querySelector<HTMLElement>('.estado')!;
+
+  // Sin JavaScript el formulario también funciona: lo envía el navegador a FormSubmit.
+  formulario.addEventListener('submit', async (evento) => {
+    evento.preventDefault();
+    const datos = Object.fromEntries(new FormData(formulario));
+    boton.disabled = true;
+    boton.textContent = 'Enviando…';
+    estado.textContent = '';
+
+    try {
+      const respuesta = await fetch(formulario.action.replace('.co/', '.co/ajax/'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(datos),
+      });
+      const resultado = await respuesta.json();
+      if (!respuesta.ok || String(resultado.success) !== 'true') throw new Error(resultado.message);
+      formulario.reset();
+      estado.textContent = `Mensaje enviado. Te respondo a ${datos.email}.`;
+    } catch {
+      estado.textContent = `El mensaje no se envió. Escríbeme a ${perfil.correo} y lo recibo igual.`;
+    } finally {
+      boton.disabled = false;
+      boton.textContent = 'Enviar mensaje';
+    }
+  });
+</script>

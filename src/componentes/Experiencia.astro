@@ -1,0 +1,45 @@
+---
+import { experiencia, formacion } from '../datos/experiencia';
+---
+
+<section id="experiencia" class="bg-cielo">
+  <div class="contenedor py-16 lg:py-24">
+    <h2 class="text-titulo">Experiencia</h2>
+    <ol class="mt-8">
+      {
+        experiencia.map((trabajo) => (
+          <li class="border-linea grid gap-x-12 gap-y-3 border-t py-7 lg:grid-cols-[12rem_minmax(0,1fr)]">
+            <p class="font-semibold">
+              <time datetime={trabajo.desde[1]}>{trabajo.desde[0]}</time> a{' '}
+              <time datetime={trabajo.hasta[1]}>{trabajo.hasta[0]}</time>
+            </p>
+            <div>
+              <h3 class="text-xl">{trabajo.cargo}</h3>
+              <p class="text-suave">{trabajo.empresa}</p>
+              <ul class="mt-3 max-w-[46rem] list-disc space-y-1.5 pl-5">
+                {trabajo.logros.map((logro) => (
+                  <li>{logro}</li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+
+    <h2 class="mt-10 text-2xl">Estudios</h2>
+    <ul class="mt-5">
+      {
+        formacion.map((estudio) => (
+          <li class="border-linea grid gap-x-12 gap-y-1 border-t py-5 lg:grid-cols-[12rem_minmax(0,1fr)]">
+            <p class="font-semibold">{estudio.fechas}</p>
+            <div>
+              <h3 class="text-lg">{estudio.titulo}</h3>
+              <p class="text-suave">{estudio.lugar}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

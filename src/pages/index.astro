@@ -1,0 +1,27 @@
+---
+import ComoTrabajo from '../componentes/ComoTrabajo.astro';
+import Contacto from '../componentes/Contacto.astro';
+import Encabezado from '../componentes/Encabezado.astro';
+import Experiencia from '../componentes/Experiencia.astro';
+import MiPlata from '../componentes/MiPlata.astro';
+import OtrosProyectos from '../componentes/OtrosProyectos.astro';
+import Pie from '../componentes/Pie.astro';
+import Portada from '../componentes/Portada.astro';
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  titulo="Juan David Rosero | Desarrollador full stack en Cali, PHP y Laravel"
+  descripcion="Desarrollador de software full stack con PHP, Laravel, JavaScript y SQL. Migración de un sistema institucional a Laravel 13, pruebas automatizadas y la app Mi plata. En Cali o remoto."
+>
+  <Encabezado />
+  <main id="contenido">
+    <Portada />
+    <MiPlata />
+    <OtrosProyectos />
+    <Experiencia />
+    <ComoTrabajo />
+    <Contacto />
+  </main>
+  <Pie />
+</Base>

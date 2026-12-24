@@ -1,0 +1,127 @@
+@import 'tailwindcss';
+
+/* Los colores salen de dos cosas: el diff de un pull request (lo que se quita y lo que entra)
+   y Cali: el rosado de los guayacanes, el verde de los Farallones y el azul de su cielo. */
+@theme {
+  --font-sans: var(--letra-mona);
+
+  --color-fondo: #ffffff;
+  --color-cielo: #e2f0f5;
+  --color-tinta: #0b3b31;
+  --color-suave: #3d6158;
+  --color-linea: #bfd6cf;
+
+  --color-antes: #fadbe8;
+  --color-antes-tinta: #7a1749;
+  --color-ahora: #0d5d49;
+  --color-ahora-tinta: #ffffff;
+
+  --color-noche: #101b34;
+  --color-noche-tinta: #e9effa;
+  --color-noche-suave: #a9b9d6;
+
+  --text-titular: clamp(2.35rem, 1.45rem + 3.4vw, 4rem);
+  --text-titular--line-height: 1.02;
+  --text-titular--letter-spacing: -0.022em;
+  --text-titulo: clamp(1.75rem, 1.35rem + 1.6vw, 2.6rem);
+  --text-titulo--line-height: 1.08;
+  --text-titulo--letter-spacing: -0.016em;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-fondo: #0a2620;
+    --color-cielo: #0e302a;
+    --color-tinta: #e6f3ee;
+    --color-suave: #a5c4ba;
+    --color-linea: #2a5148;
+
+    --color-antes: #4b1a36;
+    --color-antes-tinta: #ffd4e6;
+    --color-ahora: #17795f;
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: light dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 1.5rem;
+  }
+
+  body {
+    background: var(--color-fondo);
+    color: var(--color-tinta);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-stretch: 112%;
+    font-weight: 740;
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ahora);
+    outline-offset: 3px;
+  }
+
+  .sobre-oscuro :focus-visible {
+    outline-color: #ffffff;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  /* El ancho de lectura de toda la página. */
+  .contenedor {
+    width: min(100% - 2.5rem, 72rem);
+    margin-inline: auto;
+  }
+
+  .enlace {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.22em;
+    font-weight: 600;
+  }
+
+  .enlace:hover {
+    text-decoration-thickness: 3px;
+  }
+
+  .boton {
+    display: inline-flex;
+    align-items: center;
+    min-height: 3rem;
+    padding: 0.55rem 1.25rem;
+    border: 2px solid currentcolor;
+    font-weight: 650;
+    line-height: 1.2;
+  }
+
+  .boton-lleno {
+    border-color: var(--color-ahora);
+    background: var(--color-ahora);
+    color: var(--color-ahora-tinta);
+  }
+
+  .boton:hover {
+    text-decoration-line: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.25em;
+  }
+}

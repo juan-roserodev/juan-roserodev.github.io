@@ -1,0 +1,63 @@
+---
+import { Font } from 'astro:assets';
+import { perfil } from '../datos/perfil';
+import '../estilos/global.css';
+
+interface Props {
+  titulo: string;
+  descripcion: string;
+}
+
+const { titulo, descripcion } = Astro.props;
+const direccion = new URL(Astro.url.pathname, Astro.site);
+const imagen = new URL('/compartir.png', Astro.site);
+
+// Le dice a los buscadores que la página habla de una persona.
+const persona = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: perfil.nombre,
+  jobTitle: perfil.cargo,
+  email: `mailto:${perfil.correo}`,
+  url: Astro.site,
+  sameAs: [perfil.linkedin, perfil.github],
+  address: { '@type': 'PostalAddress', addressLocality: 'Cali', addressCountry: 'CO' },
+  knowsAbout: ['PHP', 'Laravel', 'JavaScript', 'SQL', 'Tailwind CSS', 'PHPUnit', 'Pest'],
+};
+---
+
+<!doctype html>
+<html lang="es-CO">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <link rel="canonical" href={direccion} />
+    <link rel="icon" href="/icono.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#e2f0f5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0e302a" media="(prefers-color-scheme: dark)" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={direccion} />
+    <meta property="og:image" content={imagen} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <Font cssVariable="--letra-mona" preload />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(persona)} />
+  </head>
+  <body>
+    <a
+      href="#contenido"
+      class="sr-only bg-ahora text-ahora-tinta focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-10 focus:px-4 focus:py-3"
+    >
+      Ir al contenido
+    </a>
+    <slot />
+  </body>
+</html>
