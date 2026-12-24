@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 for (const tema of ['light', 'dark'] as const) {
-  for (const pagina of ['/', '/404.html']) {
+  for (const pagina of ['/', '/404.html', '/amantti/', '/amantti/pedido.html']) {
     test(`${pagina} no tiene problemas de accesibilidad en modo ${tema}`, async ({ page }) => {
       await page.emulateMedia({ colorScheme: tema, reducedMotion: 'reduce' });
       await page.goto(pagina);
@@ -40,6 +40,29 @@ test('la hoja de vida y la imagen para compartir se publican', async ({ page, re
 
   const imagen = await page.locator('meta[property="og:image"]').getAttribute('content');
   expect((await request.get(new URL(imagen!).pathname)).headers()['content-type']).toContain('png');
+});
+
+test('la vitrina lleva a cada proyecto, y cada proyecto tiene demo y código', async ({ page }) => {
+  await page.goto('/');
+  const vitrina = page.getByRole('navigation', { name: 'Proyectos' }).getByRole('link');
+  await expect(vitrina).toHaveCount(4);
+
+  for (const mundo of await vitrina.all()) {
+    const proyecto = page.locator((await mundo.getAttribute('href'))!);
+    await expect(proyecto.getByRole('heading', { level: 2 })).toHaveCount(1);
+    await expect(proyecto.getByRole('link', { name: /^Ver el código de / })).toHaveAttribute('href', /^https:\/\/github\.com\//);
+  }
+});
+
+test('la copia de Amantti deja armar la bolsa y hacer un pedido de prueba', async ({ page }) => {
+  await page.goto('/amantti/');
+  await page.getByRole('button', { name: 'Agregar Labial Trendy a la bolsa' }).click();
+  await page.getByRole('button', { name: /^Bolsa/ }).click();
+  await expect(page.getByRole('dialog')).toContainText('$10.000');
+
+  await page.getByRole('link', { name: 'Hacer el pedido' }).click();
+  await page.getByRole('button', { name: 'Confirmar el pedido' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Pedido de prueba recibido');
 });
 
 test('al elegir una pantalla de Mi plata, el teléfono la muestra', async ({ page }) => {
