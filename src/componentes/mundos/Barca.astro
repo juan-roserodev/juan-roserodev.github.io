@@ -1,0 +1,65 @@
+---
+/* La temporada del Barça en miniatura: una raya por partido. */
+import { partidos } from '../../datos/barca';
+---
+
+<span class="rayas" aria-hidden="true">
+  {
+    partidos.map(([favor, contra, casa], i) => (
+      <span class:list={['raya', { casa }]} style={`--favor: ${favor}; --contra: ${contra}; --i: ${i}`} />
+    ))
+  }
+</span>
+
+<style>
+  .rayas {
+    position: absolute;
+    inset: 6.4rem 0 0;
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+  }
+
+  /* 7 goles es lo más que ha metido y 4 lo más que ha recibido; lo recibido va a mitad de escala. */
+  .raya {
+    --gol: calc(100% / (7 + 4 * 0.5));
+    position: relative;
+  }
+
+  .raya::before,
+  .raya::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0 -0.5px;
+  }
+
+  .raya::before {
+    bottom: calc(var(--gol) * 2);
+    height: calc(var(--gol) * var(--favor));
+    background: #b3124a;
+    transform-origin: bottom;
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition-delay: calc(var(--i) * 12ms);
+  }
+
+  .raya.casa::before {
+    background: #2453d6;
+  }
+
+  .raya::after {
+    top: calc(100% - var(--gol) * 2);
+    height: calc(var(--gol) * var(--contra) * 0.5);
+    background: #ffcb2e;
+  }
+
+  :global(.mundo:hover) .raya::before,
+  :global(.mundo:focus-visible) .raya::before {
+    transform: scaleY(1.09);
+  }
+
+  @media (width < 48rem) {
+    .rayas {
+      inset-block-start: 4.4rem;
+    }
+  }
+</style>

@@ -1,48 +1,174 @@
 ---
 import { perfil } from '../datos/perfil';
-import Cambios from './Cambios.astro';
+import Amantti from './mundos/Amantti.astro';
+import Barca from './mundos/Barca.astro';
+import Plata from './mundos/Plata.astro';
+import Vocales from './mundos/Vocales.astro';
 ---
 
-<section class="portada bg-cielo">
-  <div class="texto">
-    <h1 class="text-titular">Modernizo aplicaciones web sin romper lo que ya funciona.</h1>
-    <p class="mt-6 max-w-[34rem] text-xl leading-normal">
-      Soy Juan David, desarrollador full stack de Cali. Trabajo con PHP, Laravel, JavaScript y SQL, y dejo pruebas de
-      cada cambio. Lo más reciente: un sistema del SENA que pasamos de Laravel 5 a Laravel 13.
-    </p>
-    <div class="mt-8 flex flex-wrap gap-3">
-      <a href={perfil.hojaDeVida} class="boton boton-lleno">Ver hoja de vida</a>
-      <a href="#contacto" class="boton">Escribirme</a>
+<section class="portada bg-led text-white sobre-color">
+  <div class="contenedor pt-4 pb-9 lg:pb-11">
+    <h1 class="text-titular">Modernizo aplicaciones web sin romper lo que ya funciona</h1>
+    <div class="mt-6 grid items-end gap-x-16 gap-y-6 lg:mt-7 lg:grid-cols-[minmax(0,38rem)_auto] lg:justify-between">
+      <p class="text-[1.1875rem] leading-normal">
+        Soy Juan David, desarrollador full stack de Cali. Trabajo con PHP, Laravel, JavaScript y SQL, y dejo pruebas de
+        cada cambio. Disponible desde enero de 2027, en Cali o remoto.
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <a href="#contacto" class="boton boton-mango">Escribirme</a>
+        <a href={perfil.hojaDeVida} class="boton">Ver hoja de vida</a>
+      </div>
     </div>
-    <p class="text-suave mt-6">Disponible desde enero de 2027, en Cali o remoto.</p>
   </div>
-  <Cambios />
+
+  <!-- La vitrina: cada proyecto con sus colores y su letra -->
+  <nav class="vitrina" aria-label="Proyectos">
+    <a class="mundo bg-[#dfe5ee] text-[#14224a]" href="#mi-plata">
+      <span class="rotulo">
+        <span class="nombre font-['Letra_Plata'] font-stretch-[122%]">Mi plata</span>
+        <span>App de finanzas</span>
+      </span>
+      <Plata />
+    </a>
+    <a class="mundo bg-[#131016] text-white" href="#amantti">
+      <span class="rotulo">
+        <span class="nombre font-['Letra_Amantti'] !font-normal">Amantti</span>
+        <span>Tienda de maquillaje</span>
+      </span>
+      <Amantti />
+    </a>
+    <a class="mundo bg-[#0b1440] text-white" href="#barca">
+      <span class="rotulo">
+        <span class="nombre font-['Letra_Barca'] font-stretch-[70%]">Barça 26-27</span>
+        <span>La temporada en rayas</span>
+      </span>
+      <Barca />
+    </a>
+    <a class="mundo bg-[#c9b8ff] text-[#17112b]" href="#encriptador">
+      <span class="rotulo">
+        <span class="nombre largo font-['Letra_Vocales']">Encriptador</span>
+        <span>Mensajes en clave</span>
+      </span>
+      <Vocales />
+    </a>
+  </nav>
 </section>
 
 <style>
-  .texto {
-    width: min(100% - 2.5rem, 72rem);
-    margin-inline: auto;
-    padding-block: 2.5rem 3.5rem;
+  .portada {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(23rem, 1fr);
+    min-height: calc(100svh - 5rem);
   }
 
-  /* En pantallas anchas, el diff llega hasta el borde derecho y el texto respeta el margen. */
+  .vitrina {
+    display: flex;
+  }
+
+  .mundo {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    transition: flex-grow 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .rotulo {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 0.15rem;
+    padding: 1.15rem 1.25rem;
+    font-size: 1.0625rem;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+
+  .nombre {
+    font-size: 2.15rem;
+    font-weight: 800;
+    line-height: 1.05;
+  }
+
+  /* La letra del encriptador es mucho más ancha que las demás. */
+  .largo {
+    font-size: 1.85rem;
+  }
+
+  .mundo:focus-visible {
+    z-index: 1;
+    outline-color: #ffb51f;
+    outline-offset: -5px;
+    outline-width: 5px;
+  }
+
   @media (width >= 64rem) {
+    .mundo:hover,
+    .mundo:focus-visible {
+      flex-grow: 1.45;
+    }
+  }
+
+  /* En tableta y celular, dos por fila */
+  @media (width < 64rem) {
     .portada {
+      min-height: 0;
+    }
+
+    .vitrina {
       display: grid;
-      grid-template-columns: minmax(1.25rem, 1fr) minmax(0, 37rem) minmax(0, 35rem) minmax(0, 1fr);
-      align-items: stretch;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-rows: 26rem;
+    }
+  }
+
+  @media (width < 48rem) {
+    .vitrina {
+      grid-auto-rows: 17.5rem;
     }
 
-    .texto {
-      grid-column: 2;
-      width: auto;
-      align-self: center;
-      padding: 2rem 3.5rem 4.5rem 0;
+    .rotulo {
+      padding: 0.75rem;
+      font-size: 0.9375rem;
     }
 
-    .portada > :global(.cambios) {
-      grid-column: 3 / -1;
+    .nombre {
+      font-size: 1.5rem;
+    }
+
+    .largo {
+      font-size: min(1.15rem, 4.9vw);
+      line-height: 1.6;
+    }
+  }
+
+  /* Al abrir, los cuatro mundos suben uno tras otro. Una sola vez. */
+  @media (prefers-reduced-motion: no-preference) {
+    .mundo {
+      animation: subir 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+
+    .mundo:nth-child(2) {
+      animation-delay: 0.08s;
+    }
+
+    .mundo:nth-child(3) {
+      animation-delay: 0.16s;
+    }
+
+    .mundo:nth-child(4) {
+      animation-delay: 0.24s;
+    }
+
+    @keyframes subir {
+      from {
+        clip-path: inset(100% 0 0);
+      }
+
+      to {
+        clip-path: inset(0);
+      }
     }
   }
 </style>

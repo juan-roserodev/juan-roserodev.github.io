@@ -9,18 +9,18 @@ const datos = [
 ];
 ---
 
-<section id="contacto" class="bg-[#0b3b31] text-white sobre-oscuro">
-  <div class="contenedor grid gap-x-16 gap-y-10 py-16 lg:grid-cols-2 lg:py-24">
+<section id="contacto" class="bg-led text-white sobre-color">
+  <div class="contenedor grid gap-x-20 gap-y-10 py-16 lg:grid-cols-2 lg:py-28">
     <div>
-      <h2 class="text-titulo max-w-[14ch]">¿Buscas un desarrollador? Escríbeme</h2>
-      <p class="mt-5 max-w-[30rem]">
+      <h2 class="text-titular">Hablemos de tu proyecto o tu vacante</h2>
+      <p class="mt-6 max-w-[32rem]">
         Estoy disponible desde enero de 2027, en Cali o remoto, con contrato laboral o por prestación de servicios.
       </p>
-      <dl class="mt-8 grid grid-cols-[6.5rem_minmax(0,1fr)] gap-y-2">
+      <dl class="mt-8 grid grid-cols-[5.75rem_minmax(0,1fr)] gap-y-2">
         {
           datos.map(([nombre, destino, texto]) => (
             <>
-              <dt class="text-[#b9d8ce]">{nombre}</dt>
+              <dt class="text-lila">{nombre}</dt>
               <dd>
                 <a href={destino} class="enlace break-words">
                   {texto}
@@ -49,7 +49,7 @@ const datos = [
       <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
       <input type="hidden" name="_subject" value="Mensaje desde el portafolio" />
       <input type="hidden" name="_captcha" value="false" />
-      <button type="submit" class="boton justify-self-start border-white bg-white text-[#0b3b31]">Enviar mensaje</button>
+      <button type="submit" class="boton boton-mango justify-self-start">Enviar mensaje</button>
       <p class="estado" role="status"></p>
     </form>
   </div>
@@ -68,7 +68,7 @@ const datos = [
     padding: 0.7rem 0.85rem;
     border: 2px solid #ffffff;
     background: #ffffff;
-    color: #0b3b31;
+    color: #120a3d;
     font-weight: 400;
   }
 

@@ -1,0 +1,120 @@
+---
+/* Mi plata en miniatura: los billetes salen de la billetera. */
+const billetes = [
+  { valor: '100 mil', cuantos: '× 6', color: '#17734a' },
+  { valor: '50 mil', cuantos: '', color: '#6a45a0' },
+  { valor: '20 mil', cuantos: '× 2', color: '#be4f14' },
+  { valor: '2 mil', cuantos: '× 2', color: '#2465ae' },
+];
+---
+
+<span class="plata" aria-hidden="true">
+  <span class="monton">
+    {
+      billetes.map(({ valor, cuantos, color }, i) => (
+        <span class="billete" style={`--color: ${color}; --i: ${i}`}>
+          <span>{valor}</span>
+          <span>{cuantos}</span>
+        </span>
+      ))
+    }
+    <span class="cuero">
+      <span>Libre para gastar</span>
+      <span class="libre">$694.100</span>
+    </span>
+  </span>
+</span>
+
+<style>
+  /* Todo se mide con el alto que quede (cqh): así los billetes nunca tapan el nombre. */
+  .plata {
+    position: absolute;
+    inset: 6.4rem 1.25rem 0;
+    container-type: size;
+  }
+
+  .monton {
+    --alto: min(3.1rem, 14.5cqh);
+    --cuero: min(8.5rem, 37cqh);
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    display: block;
+    width: min(100%, 23rem);
+    height: calc(var(--alto) * 4 + var(--cuero));
+    font-family: 'Letra Plata';
+    font-stretch: 114%;
+    font-weight: 800;
+    transform: translateX(-50%);
+  }
+
+  .billete {
+    position: absolute;
+    top: calc(var(--alto) * var(--i));
+    left: calc(var(--i) * 3%);
+    right: calc(var(--i) * 3%);
+    display: flex;
+    justify-content: space-between;
+    height: calc(var(--alto) * 2);
+    padding: calc(var(--alto) * 0.17) 0.9rem;
+    border-radius: 6px;
+    background:
+      radial-gradient(60% 130% at 62% 120%, rgb(255 255 255 / 0.2) 0 30%, transparent 30.5% 38%, rgb(255 255 255 / 0.14) 38.5% 50%, transparent 50.5%),
+      var(--color);
+    box-shadow:
+      0 -1px 5px rgb(13 24 48 / 0.35),
+      inset 0 1px 0 rgb(255 255 255 / 0.4);
+    color: #ffffff;
+    font-size: min(1.15rem, 6.4cqh, 7cqw);
+    line-height: 1.4;
+    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .cuero {
+    position: absolute;
+    inset: auto -0.5rem 0;
+    display: grid;
+    align-content: center;
+    height: var(--cuero);
+    padding: 0 1.4rem;
+    border-radius: 1.4rem 1.4rem 0 0;
+    outline: 2px dashed #7f91bd;
+    outline-offset: -9px;
+    background: #14224a;
+    color: #ffffff;
+    font-size: min(1rem, 5.6cqh, 6.4cqw);
+    font-stretch: 100%;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+
+  .libre {
+    font-size: min(2.15rem, 12cqh, 11.5cqw);
+    font-stretch: 122%;
+    font-weight: 800;
+    line-height: 1.1;
+  }
+
+  :global(.mundo:hover) .billete,
+  :global(.mundo:focus-visible) .billete {
+    transform: translateY(calc((3.2 - var(--i)) * -0.5rem));
+  }
+
+  @media (width < 48rem) {
+    .plata {
+      inset: 4.4rem 0.75rem 0;
+    }
+
+    .billete {
+      padding-inline: 0.6rem;
+    }
+
+    .cuero {
+      inset-inline: -0.35rem;
+      padding: 0 0.9rem;
+      border-radius: 1rem 1rem 0 0;
+      outline-width: 1.5px;
+      outline-offset: -6px;
+    }
+  }
+</style>
