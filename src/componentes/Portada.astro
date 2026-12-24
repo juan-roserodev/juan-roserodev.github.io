@@ -64,6 +64,7 @@ import Vocales from './mundos/Vocales.astro';
 
   .vitrina {
     display: flex;
+    overflow: clip;
   }
 
   .mundo {
@@ -143,7 +144,8 @@ import Vocales from './mundos/Vocales.astro';
     }
   }
 
-  /* Al abrir, los cuatro mundos suben uno tras otro. Una sola vez. */
+  /* Al abrir, los cuatro mundos suben uno tras otro. Una sola vez.
+     Se mueven, no se esconden: si el navegador frena la animación, igual se ven. */
   @media (prefers-reduced-motion: no-preference) {
     .mundo {
       animation: subir 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
@@ -163,11 +165,7 @@ import Vocales from './mundos/Vocales.astro';
 
     @keyframes subir {
       from {
-        clip-path: inset(100% 0 0);
-      }
-
-      to {
-        clip-path: inset(0);
+        transform: translateY(5rem);
       }
     }
   }
