@@ -80,11 +80,6 @@ export const proyectos: Proyecto[] = [
 /** Los que van en una línea, sin sección propia. */
 export const otros = [
   {
-    nombre: 'AluraFlix',
-    descripcion: 'videos por categorías, mi primer proyecto en React',
-    codigo: `${GITHUB}/aluraflix-react-video-platform`,
-  },
-  {
     nombre: 'este portafolio',
     descripcion: 'hecho con Astro, TypeScript y Tailwind CSS',
     codigo: `${GITHUB}/juan-roserodev.github.io`,
