@@ -12,7 +12,7 @@ for (const tema of ['light', 'dark'] as const) {
   }
 }
 
-for (const ancho of [360, 768, 1280]) {
+for (const ancho of [360, 768, 1024, 1280]) {
   test(`nada se sale de la pantalla a ${ancho} px`, async ({ page }) => {
     await page.setViewportSize({ width: ancho, height: 800 });
     await page.goto('/');
@@ -35,22 +35,29 @@ test('los enlaces de la página llevan a algo que existe', async ({ page, reques
 
 test('la hoja de vida y la imagen para compartir se publican', async ({ page, request }) => {
   await page.goto('/');
-  const hoja = await page.getByRole('link', { name: 'Ver hoja de vida' }).getAttribute('href');
+  const hoja = await page.getByRole('link', { name: 'Hoja de vida' }).getAttribute('href');
   expect((await request.get(hoja!)).headers()['content-type']).toContain('pdf');
 
   const imagen = await page.locator('meta[property="og:image"]').getAttribute('content');
   expect((await request.get(new URL(imagen!).pathname)).headers()['content-type']).toContain('png');
 });
 
-test('la vitrina lleva a cada proyecto, y cada proyecto tiene demo y código', async ({ page }) => {
+test('cada carpeta se abre con su pestaña y muestra la demo y el código', async ({ page }) => {
   await page.goto('/');
-  const vitrina = page.getByRole('navigation', { name: 'Proyectos' }).getByRole('link');
-  await expect(vitrina).toHaveCount(4);
+  const pestanas = page.getByRole('group', { name: 'Mis proyectos' }).getByRole('radio');
+  const total = await pestanas.count();
+  expect(total).toBeGreaterThan(3);
 
-  for (const mundo of await vitrina.all()) {
-    const proyecto = page.locator((await mundo.getAttribute('href'))!);
-    await expect(proyecto.getByRole('heading', { level: 2 })).toHaveCount(1);
-    await expect(proyecto.getByRole('link', { name: /^Ver el código de / })).toHaveAttribute('href', /^https:\/\/github\.com\//);
+  await pestanas.first().focus();
+  for (let i = 0; i < total; i++) {
+    if (i) await page.keyboard.press('ArrowDown'); // con las flechas se pasa a la siguiente, sin mouse
+    await expect(pestanas.nth(i)).toBeChecked();
+
+    // Solo se ve lo de la carpeta de adelante.
+    const abierta = page.locator('.carpeta:has(:checked)');
+    await expect(abierta.getByRole('heading', { level: 2 })).toBeVisible();
+    await expect(abierta.getByRole('link', { name: /^Ver el código de / })).toHaveAttribute('href', /^https:\/\/github\.com\//);
+    await expect(page.locator('.carpetas').getByRole('link')).toHaveCount(2);
   }
 });
 
@@ -63,16 +70,6 @@ test('la copia de Amantti deja armar la bolsa y hacer un pedido de prueba', asyn
   await page.getByRole('link', { name: 'Hacer el pedido' }).click();
   await page.getByRole('button', { name: 'Confirmar el pedido' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Pedido de prueba recibido');
-});
-
-test('al elegir una pantalla de Mi plata, el teléfono la muestra', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.locator('[data-pantalla="inicio"]')).toBeVisible();
-
-  await page.getByRole('radio', { name: 'Inicio' }).focus();
-  await page.keyboard.press('ArrowDown');
-  await expect(page.locator('[data-pantalla="gastos"]')).toBeVisible();
-  await expect(page.locator('[data-pantalla="inicio"]')).toBeHidden();
 });
 
 test.describe('formulario de contacto', () => {
