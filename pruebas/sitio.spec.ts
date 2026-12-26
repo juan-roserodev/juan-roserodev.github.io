@@ -12,7 +12,7 @@ for (const tema of ['light', 'dark'] as const) {
   }
 }
 
-for (const ancho of [360, 768, 1024, 1280]) {
+for (const ancho of [320, 360, 768, 1024, 1280]) {
   test(`nada se sale de la pantalla a ${ancho} px`, async ({ page }) => {
     await page.setViewportSize({ width: ancho, height: 800 });
     await page.goto('/');

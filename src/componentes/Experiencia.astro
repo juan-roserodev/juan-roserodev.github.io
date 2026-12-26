@@ -3,7 +3,7 @@ import { experiencia, formacion, sena } from '../datos/experiencia';
 ---
 
 <section id="experiencia" class="contenedor pb-20 lg:pb-28">
-  <div class="grid items-start gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+  <div class="grid grid-cols-1 items-start gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
     <!-- Una hoja de la carpeta, con sus dos huecos -->
     <div class="hoja-papel">
       <h2 class="text-titulo">En el SENA pasamos un sistema de Laravel 5 a Laravel 13</h2>
@@ -11,7 +11,7 @@ import { experiencia, formacion, sena } from '../datos/experiencia';
         <caption class="sr-only">El sistema antes y después de la migración</caption>
         <thead class="text-suave">
           <tr>
-            <th scope="col" class="w-[42%] pb-2 font-semibold">Antes</th>
+            <th scope="col" class="w-[38%] pb-2 font-semibold sm:w-[42%]">Antes</th>
             <th scope="col" class="pb-2 font-semibold">Ahora</th>
           </tr>
         </thead>
@@ -28,7 +28,7 @@ import { experiencia, formacion, sena } from '../datos/experiencia';
         <tfoot>
           <tr class="border-tinta border-t-[3px] align-baseline text-xl font-extrabold">
             <td class="pt-4 pr-4">{sena.pruebas.antes}</td>
-            <td class="text-verde pt-4 text-2xl font-stretch-[110%]">{sena.pruebas.ahora}</td>
+            <td class="text-verde pt-4 font-stretch-[110%] sm:text-2xl">{sena.pruebas.ahora}</td>
           </tr>
         </tfoot>
       </table>
