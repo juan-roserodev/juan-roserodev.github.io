@@ -1,7 +1,7 @@
 import type { ImageMetadata } from 'astro';
 import amantti from '../imagenes/amantti-cel.png';
 import barca from '../imagenes/barca-cel.png';
-import encriptador from '../imagenes/vocales-cel.png';
+import encriptador from '../imagenes/encriptador-cel.png';
 import miPlata from '../imagenes/mi-plata-inicio.png';
 
 const GITHUB = 'https://github.com/juan-roserodev';
@@ -67,11 +67,12 @@ export const proyectos: Proyecto[] = [
     id: 'encriptador',
     nombre: 'Encriptador',
     lema: 'Mensajes que solo lee quien tiene la clave',
-    descripcion: 'Cambia cada vocal por un código mientras escribes, y el mensaje sale listo para WhatsApp.',
+    descripcion:
+      'Cambia cada vocal por un código mientras escribes. Lo mandas por WhatsApp con un enlace, y al trasluz se ve lo que decía.',
     hechoCon: 'HTML, CSS y JavaScript, sin librerías',
     color: '#be4f14',
     foto: encriptador,
-    alt: 'El encriptador en el celular, con un mensaje ya en clave.',
+    alt: 'El encriptador en el celular: un sobre de correo aéreo con el mensaje en clave y, debajo, las estampillas que son la clave.',
     abrir: { texto: 'Encriptar algo', destino: `${PAGINAS}/text-encryptor-js/` },
     codigo: `${GITHUB}/text-encryptor-js`,
   },
