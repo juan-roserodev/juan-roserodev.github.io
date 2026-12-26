@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 for (const tema of ['light', 'dark'] as const) {
-  for (const pagina of ['/', '/404.html', '/amantti/', '/amantti/pedido.html']) {
+  for (const pagina of ['/', '/404.html', '/amantti/', '/amantti/catalogo.html', '/amantti/pedido.html']) {
     test(`${pagina} no tiene problemas de accesibilidad en modo ${tema}`, async ({ page }) => {
       await page.emulateMedia({ colorScheme: tema, reducedMotion: 'reduce' });
       await page.goto(pagina);
@@ -61,15 +61,23 @@ test('cada carpeta se abre con su pestaña y muestra la demo y el código', asyn
   }
 });
 
-test('la copia de Amantti deja armar la bolsa y hacer un pedido de prueba', async ({ page }) => {
+test('la copia de Amantti deja armar la cosmetiquera y hacer un pedido de prueba', async ({ page }) => {
   await page.goto('/amantti/');
-  await page.getByRole('button', { name: 'Agregar Labial Trendy a la bolsa' }).click();
-  await page.getByRole('button', { name: /^Bolsa/ }).click();
-  await expect(page.getByRole('dialog')).toContainText('$10.000');
+  await page.getByRole('button', { name: /^Llevar este look/ }).first().click();
+  await expect(page.locator('[data-suma]')).toHaveText('$45.000');
 
   await page.getByRole('link', { name: 'Hacer el pedido' }).click();
   await page.getByRole('button', { name: 'Confirmar el pedido' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Pedido de prueba recibido');
+});
+
+test('el catálogo de Amantti muestra lo que alcanza y lleva la cuenta', async ({ page }) => {
+  await page.goto('/amantti/catalogo.html');
+  await page.getByRole('radio', { name: '20 mil' }).check({ force: true });
+  await expect(page.locator('[data-productos] li:visible')).toHaveCount(6);
+
+  await page.getByRole('button', { name: 'Agregar Labial Trendy a la cosmetiquera' }).click();
+  await expect(page.locator('[data-semaforo]')).toHaveText('Todavía te quedan $10.000');
 });
 
 test.describe('formulario de contacto', () => {
