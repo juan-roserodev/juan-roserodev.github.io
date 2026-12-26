@@ -4,9 +4,9 @@ Mi página personal: qué hago, en qué he trabajado y cómo escribirme.
 
 **[juan-roserodev.github.io](https://juan-roserodev.github.io/)**
 
-![La portada del portafolio, con los cuatro proyectos en una vitrina](docs/captura.png)
+![La portada del portafolio: el título a la izquierda y, a la derecha, una pila de carpetas de colores con una pestaña por proyecto](docs/captura.png)
 
-La idea del diseño es una vitrina. La página usa pocos colores propios (un azul de luz LED, la noche y el mango de los botones) y deja que cada proyecto traiga los suyos, con su letra y una miniatura hecha en código: los billetes de Mi plata, la paleta de Amantti, las rayas del Barça y las vocales del encriptador.
+La idea del diseño es un portafolio de verdad: una pila de carpetas. Cada proyecto tiene la suya, con su color y su nombre en la pestaña; al tocarla pasa adelante con una foto, qué hace y cómo abrirlo. Los colores y la letra son los de [Mi plata](https://github.com/juan-roserodev/mi-plata), para que todos mis proyectos se vean de la misma familia.
 
 ## Con qué está hecho
 
@@ -16,18 +16,20 @@ La idea del diseño es una vitrina. La página usa pocos colores propios (un azu
 - **[Playwright](https://playwright.dev) y [axe](https://github.com/dequelabs/axe-core)** para las pruebas.
 - **GitHub Actions** revisa, construye, prueba y publica en GitHub Pages.
 
-La letra es [Parkinsans](https://github.com/redstonedesign/parkinsans) y se sirve desde el mismo sitio. Las de los proyectos están en `src/letras/`, recortadas a los pocos caracteres que se escriben con ellas.
+Las carpetas son botones de opción y CSS: se manejan con el mouse, con el dedo o con las flechas del teclado, y funcionan sin JavaScript.
+
+La letra es [Archivo](https://github.com/Omnibus-Type/Archivo), con licencia SIL Open Font. Está en `src/letras/`, recortada a lo que usa el español.
 
 ## Estructura
 
 ```
 src/datos/                Lo que cambia seguido: datos personales, experiencia, proyectos y herramientas
 src/componentes/          Una sección de la página por archivo
-src/componentes/mundos/   Las cuatro miniaturas de la vitrina
 src/layouts/              El <head>: título, descripción y lo que se ve al compartir el enlace
 src/estilos/              Colores, tamaños y las piezas que se repiten
 src/imagenes/             Las capturas; Astro las convierte a WebP en varios tamaños
 public/                   Se publica tal cual: hoja de vida, ícono e imagen para compartir
+src/letras/               La letra del sitio
 public/amantti/           Copia de la tienda Amantti que funciona sin servidor
 pruebas/                  Las pruebas del sitio
 ```
@@ -49,7 +51,7 @@ npm run dev      # http://localhost:4321
 
 ## Cambiar algo
 
-- **Cambiar un proyecto:** sus textos están en `src/datos/proyectos.ts` y sus capturas en `src/componentes/Proyectos.astro`.
+- **Cambiar un proyecto:** su carpeta sale de `src/datos/proyectos.ts`: textos, color, foto y enlaces.
 - **Actualizar la hoja de vida:** reemplaza el PDF en `public/Resources/` sin cambiarle el nombre, así los enlaces que ya compartí siguen sirviendo.
 - **Actualizar la copia de Amantti:** se saca con `demo/exportar.php`, en [su repositorio](https://github.com/juan-roserodev/amantti-ecommerce-php).
 
@@ -58,11 +60,10 @@ Cada cambio va en una rama y entra por pull request. Al llegar a `main`, si las 
 ## Qué revisan las pruebas
 
 - Que no haya problemas de accesibilidad que axe detecte, en modo claro y oscuro.
-- Que nada se salga de la pantalla a 360, 768 y 1280 px.
+- Que nada se salga de la pantalla a 360, 768, 1024 y 1280 px.
 - Que los enlaces internos, la hoja de vida y la imagen para compartir existan.
-- Que la vitrina lleve a los cuatro proyectos y que cada uno enlace su código.
+- Que cada carpeta se abra con las flechas del teclado y enlace la demo y el código de su proyecto.
 - Que en la copia de Amantti se pueda armar la bolsa y hacer un pedido de prueba.
-- Que el selector de Mi plata funcione con el teclado.
 - Que el formulario avise si el mensaje salió o no, sin borrar lo que la persona escribió.
 
 `overrides`, en `package.json`, sube tres dependencias internas de Astro que tenían avisos de seguridad. Se puede quitar cuando Astro las actualice.
