@@ -18,15 +18,16 @@ export const sena = {
     'Soy autor de 24 pull requests con revisión, en un equipo de dos desarrolladores que ya fusionó 30.',
     'Implementé la autorización por perfil en un middleware, con pruebas para los 12 roles del sistema.',
     'Agregué reglas de negocio en servicios y modelos, como las validaciones de una carga masiva desde Excel.',
+    'Cada cambio sale en su rama, con pruebas, y entra a main por pull request después de la revisión.',
   ],
   /** Antes y ahora del sistema. */
   cambios: [
     ['Laravel 5', 'Laravel 13'],
     ['Bootstrap 4', 'April UI y Tailwind CSS'],
     ['Pensado para computador', '23 pantallas que caben en el celular'],
-    ['44 pruebas automatizadas', 'Casi 1.000, con 91 % de cobertura'],
   ],
-  pruebas: { antes: 44, ahora: 990 },
+  /** El renglón del total. */
+  pruebas: { antes: '44 pruebas', ahora: 'Casi 1.000, con 91 % de cobertura' },
 };
 
 export const experiencia: Cargo[] = [

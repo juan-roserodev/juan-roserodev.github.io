@@ -9,18 +9,19 @@ const datos = [
 ];
 ---
 
-<section id="contacto" class="bg-led text-white sobre-color">
-  <div class="contenedor grid gap-x-20 gap-y-10 py-16 lg:grid-cols-2 lg:py-28">
+<section id="contacto" class="separador bg-noche sobre-color text-white" style="--hoja: var(--color-noche)">
+  <p class="pestana">Contacto</p>
+  <div class="contenedor grid gap-x-20 gap-y-10 py-16 lg:grid-cols-2 lg:py-24">
     <div>
-      <h2 class="text-titular">Hablemos de tu proyecto o tu vacante</h2>
-      <p class="mt-6 max-w-[32rem]">
+      <h2 class="text-titulo">Hablemos de tu proyecto o tu vacante</h2>
+      <p class="text-niebla mt-5 max-w-[32rem]">
         Estoy disponible desde enero de 2027, en Cali o remoto, con contrato laboral o por prestación de servicios.
       </p>
-      <dl class="mt-8 grid grid-cols-[5.75rem_minmax(0,1fr)] gap-y-2">
+      <dl class="mt-8 grid grid-cols-[5.75rem_minmax(0,1fr)] gap-y-2.5">
         {
           datos.map(([nombre, destino, texto]) => (
             <>
-              <dt class="text-lila">{nombre}</dt>
+              <dt class="text-niebla">{nombre}</dt>
               <dd>
                 <a href={destino} class="enlace break-words">
                   {texto}
@@ -49,7 +50,7 @@ const datos = [
       <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
       <input type="hidden" name="_subject" value="Mensaje desde el portafolio" />
       <input type="hidden" name="_captcha" value="false" />
-      <button type="submit" class="boton boton-mango justify-self-start">Enviar mensaje</button>
+      <button type="submit" class="boton boton-lleno justify-self-start">Enviar mensaje</button>
       <p class="estado" role="status"></p>
     </form>
   </div>
@@ -58,17 +59,18 @@ const datos = [
 <style>
   label {
     display: grid;
-    gap: 0.35rem;
+    gap: 0.4rem;
     font-weight: 600;
   }
 
   label input,
   textarea {
     width: 100%;
-    padding: 0.7rem 0.85rem;
+    padding: 0.75rem 0.95rem;
     border: 2px solid #ffffff;
+    border-radius: 12px;
     background: #ffffff;
-    color: #120a3d;
+    color: #14213d;
     font-weight: 400;
   }
 
@@ -83,6 +85,7 @@ const datos = [
   .estado:not(:empty) {
     padding: 0.85rem 1rem;
     border: 2px solid currentcolor;
+    border-radius: 12px;
   }
 </style>
 

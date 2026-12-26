@@ -9,17 +9,12 @@ export default defineConfig({
     {
       // La letra se sirve desde el mismo sitio: no se le pide nada a Google.
       provider: fontProviders.local(),
-      name: 'Parkinsans',
-      cssVariable: '--letra-parkinsans',
+      name: 'Archivo',
+      cssVariable: '--letra-archivo',
       fallbacks: ['system-ui', 'sans-serif'],
       options: {
         variants: [
-          {
-            src: ['@fontsource-variable/parkinsans/files/parkinsans-latin-wght-normal.woff2'],
-            weight: '300 800',
-            style: 'normal',
-            display: 'swap',
-          },
+          { src: ['./src/letras/archivo.woff2'], weight: '400 800', stretch: '100% 120%', style: 'normal', display: 'swap' },
         ],
       },
     },

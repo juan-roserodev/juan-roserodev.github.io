@@ -1,0 +1,103 @@
+---
+/* Los dos proyectos más grandes, vistos por dentro. */
+import { Image } from 'astro:assets';
+import amantti from '../imagenes/amantti-tienda.png';
+import bolsillos from '../imagenes/mi-plata-bolsillos.png';
+import inicio from '../imagenes/mi-plata-inicio.png';
+---
+
+<section id="mi-plata" class="separador bg-noche sobre-color text-white" style="--hoja: var(--color-noche)">
+  <p class="pestana">Mi plata, por dentro</p>
+  <div class="contenedor grid gap-x-16 gap-y-12 pt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:pt-20">
+    <div class="lg:pb-20">
+      <h2 class="text-titulo">Una app donde la plata se ve como plata</h2>
+      <p class="text-niebla mt-5 max-w-[34rem]">
+        La hice para cuadrar mi propio mes y es la que uso. Lo que me queda libre son los billetes que asoman de la
+        billetera, y lo que ya tiene destino está guardado en los bolsillos.
+      </p>
+      <ul class="datos mt-8">
+        <li>76 pruebas automatizadas revisan que las cuentas cuadren.</li>
+        <li>La copia en la nube es opcional, y cada cuenta solo puede leer y escribir lo suyo.</li>
+        <li>Trae un ejemplo con datos inventados, para mirarla sin llenar nada.</li>
+      </ul>
+    </div>
+    <div class="telefonos">
+      <Image
+        src={inicio}
+        alt="Inicio de Mi plata: una billetera con billetes de 100, 50, 20 y 2 mil, $694.100 libres para gastar y un semáforo en verde."
+        width={280}
+        densities={[1, 2]}
+        quality={82}
+      />
+      <Image
+        src={bolsillos}
+        alt="Dos bolsillos de jean con billetes adentro: Moto con $128.000 y Tarjeta con $200.000."
+        width={280}
+        densities={[1, 2]}
+        quality={82}
+      />
+    </div>
+  </div>
+</section>
+
+<section id="amantti" class="contenedor grid items-center gap-x-16 gap-y-10 py-20 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:py-32">
+  <Image
+    src={amantti}
+    alt="La tienda Amantti en el computador."
+    class="tienda order-last lg:order-first"
+    widths={[640, 960, 1440]}
+    sizes="(width >= 64rem) 42rem, 100vw"
+    quality={84}
+  />
+  <div>
+    <h2 class="text-titulo">En Amantti, un pedido se guarda completo o no se guarda</h2>
+    <p class="text-suave mt-5">
+      Es una tienda en PHP y MySQL sin framework. La hice solo, y volví sobre ella con lo que aprendí en el trabajo.
+    </p>
+    <ul class="datos mt-8">
+      <li>El pedido va en una transacción: si un producto ya no alcanza, no queda nada a medias.</li>
+      <li>El rol se revisa en el servidor en cada página del panel, y los formularios llevan token contra CSRF.</li>
+      <li>Las pruebas hacen pedidos de verdad y revisan el total y las existencias en la base de datos.</li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .datos li {
+    padding-block: 0.95rem;
+    border-top: 1.5px solid var(--color-raya);
+  }
+
+  .sobre-color .datos li {
+    border-color: var(--color-noche-raya);
+  }
+
+  /* Los teléfonos se cortan abajo: siguen dentro de la carpeta. */
+  .telefonos {
+    display: flex;
+    justify-content: center;
+    gap: clamp(0.75rem, 2vw, 1.5rem);
+    height: clamp(20rem, 44vw, 36rem);
+    overflow: hidden;
+  }
+
+  .telefonos :global(img) {
+    flex: 0 1 17.5rem;
+    width: 100%;
+    min-width: 0;
+    height: max-content;
+    border: clamp(6px, 1vw, 9px) solid #05080f;
+    border-radius: clamp(1.5rem, 3.4vw, 2.4rem);
+  }
+
+  .telefonos :global(img:last-child) {
+    margin-top: clamp(2rem, 6vw, 4.5rem);
+  }
+
+  .tienda {
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+    box-shadow: 0 24px 48px rgb(13 24 48 / 0.22);
+  }
+</style>

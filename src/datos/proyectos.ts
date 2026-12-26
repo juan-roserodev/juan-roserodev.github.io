@@ -1,15 +1,24 @@
+import type { ImageMetadata } from 'astro';
+import amantti from '../imagenes/amantti-cel.png';
+import barca from '../imagenes/barca-cel.png';
+import encriptador from '../imagenes/vocales-cel.png';
+import miPlata from '../imagenes/mi-plata-inicio.png';
+
 const GITHUB = 'https://github.com/juan-roserodev';
 const PAGINAS = 'https://juan-roserodev.github.io';
 
 export interface Proyecto {
-  /** También es el ancla de su sección y el nombre de su mundo en la portada. */
-  id: 'mi-plata' | 'amantti' | 'barca' | 'encriptador';
+  id: string;
+  /** Lo que se lee en la pestaña de la carpeta. */
   nombre: string;
   lema: string;
   descripcion: string;
-  /** Lo que vale la pena contar de cómo está hecho. */
-  adentro: string[];
   hechoCon: string;
+  /** El color de la carpeta. Sale de los billetes de Mi plata, como todos los de la familia. */
+  color: string;
+  foto: ImageMetadata;
+  /** Qué se ve en la foto, para quien no la puede ver. */
+  alt: string;
   abrir: { texto: string; destino: string };
   codigo: string;
 }
@@ -18,70 +27,51 @@ export const proyectos: Proyecto[] = [
   {
     id: 'mi-plata',
     nombre: 'Mi plata',
-    lema: 'Una app donde la plata se ve como plata',
+    lema: 'La app con la que cuadro mi mes',
     descripcion:
-      'La hice para cuadrar mi propio mes: qué me llega, qué debo y cuánto me queda libre de verdad. Se instala en el celular, abre sin internet y es la que uso.',
-    adentro: [
-      '76 pruebas automatizadas revisan que las cuentas cuadren.',
-      'La copia en la nube es opcional, y cada cuenta solo puede leer y escribir lo suyo.',
-      'Trae un ejemplo con datos inventados, para mirarla sin llenar nada.',
-    ],
+      'Qué me llega, qué debo y cuánto me queda libre de verdad. Se instala en el celular y abre sin internet.',
     hechoCon: 'JavaScript con módulos, PWA y Firebase',
+    color: '#17734a',
+    foto: miPlata,
+    alt: 'Inicio de Mi plata: una billetera con billetes que asoman, $694.100 libres para gastar y un semáforo en verde.',
     abrir: { texto: 'Abrir Mi plata', destino: `${PAGINAS}/mi-plata/` },
     codigo: `${GITHUB}/mi-plata`,
   },
   {
     id: 'amantti',
     nombre: 'Amantti',
-    lema: 'Una tienda de maquillaje que se recorre por tonos',
-    descripcion:
-      'La portada es una paleta de sombras: cada categoría es un color, y ese color la sigue en el catálogo, en la bolsa y en el panel de administración. La hice solo, de la base de datos a la pantalla.',
-    adentro: [
-      'El pedido se guarda en una transacción: si un producto ya no alcanza, no queda nada a medias.',
-      'El rol se revisa en el servidor en cada página del panel, y los formularios llevan token contra CSRF.',
-      'Las pruebas hacen pedidos de verdad y revisan el total y las existencias en la base de datos.',
-    ],
-    hechoCon: 'PHP, MySQL, JavaScript y Bootstrap en el panel',
-    abrir: { texto: 'Recorrer la tienda', destino: '/amantti/' },
+    lema: 'Una tienda de maquillaje con su panel',
+    descripcion: 'Catálogo, pedidos y administración. La hice solo, de la base de datos a la pantalla.',
+    hechoCon: 'PHP, MySQL y JavaScript',
+    color: '#6a45a0',
+    foto: amantti,
+    alt: 'La portada de Amantti en el celular.',
+    abrir: { texto: 'Ver la tienda', destino: '/amantti/' },
     codigo: `${GITHUB}/amantti-ecommerce-php`,
   },
   {
     id: 'barca',
-    nombre: 'La temporada del Barça',
-    lema: 'Cada raya es un partido',
+    nombre: 'Barça 26-27',
+    lema: 'La temporada, gol por gol',
     descripcion:
-      'Las rayas azulgranas son el gráfico: su altura son los goles. También se puede armar el once y compartirlo con un enlace. Fue mi primera página web, y la rehíce con la temporada 2026-27.',
-    adentro: [
-      'Todo sale de un solo archivo de datos; una prueba avisa si algo no cuadra.',
-      'Se recorre con el mouse, con el dedo o con las flechas del teclado.',
-      'La versión vieja pesaba más de 10 MB; esta, menos de 200 KB.',
-    ],
-    hechoCon: 'HTML, CSS y JavaScript, sin librerías',
-    abrir: { texto: 'Ver la temporada', destino: `${PAGINAS}/fc-barcelona-landing-page/` },
+      'En computador es la grada del estadio y en celular, una bufanda que se teje. Cuando termina un partido, aparece solo.',
+    hechoCon: 'HTML, CSS y JavaScript, con datos en vivo',
+    color: '#2465ae',
+    foto: barca,
+    alt: 'La página del Barça en el celular: el marcador con los escudos y, debajo, la bufanda de la temporada.',
+    abrir: { texto: 'Ver la página', destino: `${PAGINAS}/fc-barcelona-landing-page/` },
     codigo: `${GITHUB}/fc-barcelona-landing-page`,
   },
   {
     id: 'encriptador',
     nombre: 'Encriptador',
-    lema: 'Disfraza las vocales de tu mensaje',
-    descripcion:
-      'Cada vocal tiene un color y un código. Uno escribe, el mensaje se transforma al instante y se manda por WhatsApp; quien tenga la clave lo lee.',
-    adentro: [
-      'El cifrado recorre el texto una sola vez y está separado de la pantalla.',
-      'Una prueba encripta y desencripta 2.000 mensajes al azar.',
-      'Nació como reto de Oracle Next Education y Alura.',
-    ],
+    lema: 'Mensajes que solo lee quien tiene la clave',
+    descripcion: 'Cambia cada vocal por un código mientras escribes, y el mensaje sale listo para WhatsApp.',
     hechoCon: 'HTML, CSS y JavaScript, sin librerías',
+    color: '#be4f14',
+    foto: encriptador,
+    alt: 'El encriptador en el celular, con un mensaje ya en clave.',
     abrir: { texto: 'Encriptar algo', destino: `${PAGINAS}/text-encryptor-js/` },
     codigo: `${GITHUB}/text-encryptor-js`,
-  },
-];
-
-/** Los que van en una línea, sin sección propia. */
-export const otros = [
-  {
-    nombre: 'este portafolio',
-    descripcion: 'hecho con Astro, TypeScript y Tailwind CSS',
-    codigo: `${GITHUB}/juan-roserodev.github.io`,
   },
 ];
