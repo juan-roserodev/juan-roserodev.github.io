@@ -63,7 +63,7 @@ Cada cambio va en una rama y entra por pull request. Al llegar a `main`, si las 
 - Que nada se salga de la pantalla a 360, 768, 1024 y 1280 px.
 - Que los enlaces internos, la hoja de vida y la imagen para compartir existan.
 - Que cada carpeta se abra con las flechas del teclado y enlace la demo y el código de su proyecto.
-- Que en la copia de Amantti se pueda armar la bolsa y hacer un pedido de prueba.
+- Que en la copia de Amantti funcione el catálogo por presupuesto y se pueda hacer un pedido de prueba.
 - Que el formulario avise si el mensaje salió o no, sin borrar lo que la persona escribió.
 
 `overrides`, en `package.json`, sube tres dependencias internas de Astro que tenían avisos de seguridad. Se puede quitar cuando Astro las actualice.
