@@ -76,8 +76,14 @@ import { proyectos } from '../datos/proyectos';
     --puesto: calc(var(--i) - 1);
   }
 
+  /* Las pestañas se reparten a lo ancho: la primera pegada a la izquierda y la última a la derecha. */
   .pestana {
-    margin-left: calc(var(--i) * var(--corrida, 15.5%) + 1rem);
+    --borde: 1rem;
+    --tramo: calc(var(--i) / (var(--total) - 1));
+    width: max-content;
+    margin-left: calc(var(--borde) + var(--tramo) * (100% - 2 * var(--borde)));
+    translate: calc(var(--tramo) * -100%);
+    white-space: nowrap;
     cursor: pointer;
   }
 
@@ -180,14 +186,13 @@ import { proyectos } from '../datos/proyectos';
     filter: drop-shadow(1px 1.5px 0.5px rgb(13 24 48 / 0.45));
   }
 
-  @media (width < 40rem) {
+  @media (width < 42rem) {
     .carpetas {
       --paso: 2.9rem;
-      --corrida: 14%;
     }
 
     .pestana {
-      margin-left: calc(var(--i) * var(--corrida) + 0.5rem);
+      --borde: 0.5rem;
       padding-inline: 0.9rem;
     }
 
