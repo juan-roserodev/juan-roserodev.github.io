@@ -4,8 +4,8 @@ import Encabezado from '../componentes/Encabezado.astro';
 import Experiencia from '../componentes/Experiencia.astro';
 import Herramientas from '../componentes/Herramientas.astro';
 import Pie from '../componentes/Pie.astro';
+import PorDentro from '../componentes/PorDentro.astro';
 import Portada from '../componentes/Portada.astro';
-import Proyectos from '../componentes/Proyectos.astro';
 import Base from '../layouts/Base.astro';
 ---
 
@@ -16,9 +16,10 @@ import Base from '../layouts/Base.astro';
   <Encabezado />
   <main id="contenido">
     <Portada />
-    <Proyectos />
-    <Experiencia />
-    <Herramientas />
+    <PorDentro />
+    <Experiencia>
+      <Herramientas />
+    </Experiencia>
     <Contacto />
   </main>
   <Pie />

@@ -1,28 +1,14 @@
 ---
 import { perfil } from '../datos/perfil';
-
-const secciones = [
-  { nombre: 'Proyectos', destino: '/#proyectos' },
-  { nombre: 'Experiencia', destino: '/#experiencia' },
-  { nombre: 'Contacto', destino: '/#contacto' },
-];
 ---
 
-<header class="bg-led text-white sobre-color">
-  <div class="contenedor flex min-h-20 flex-wrap items-center justify-between gap-x-8 py-3">
-    <a href="/" class="text-xl font-extrabold tracking-[-0.02em]">{perfil.nombreCorto}</a>
-    <nav aria-label="Secciones">
-      <ul class="-mx-2 flex items-center gap-x-1 font-semibold sm:gap-x-3">
-        {
-          secciones.map(({ nombre, destino }) => (
-            <li>
-              <a href={destino} class="flex min-h-11 items-center px-2 decoration-2 underline-offset-4 hover:underline">
-                {nombre}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </nav>
-  </div>
+<header class="contenedor flex flex-wrap items-center gap-x-8 gap-y-1 py-5 lg:py-6">
+  <a href="/" class="mr-auto py-2 text-[1.3125rem] font-extrabold font-stretch-[116%]">{perfil.nombreCorto}</a>
+  <nav aria-label="Secciones">
+    <ul class="flex flex-wrap items-center gap-x-4 font-semibold max-sm:text-base sm:gap-x-8">
+      <li><a href="/#experiencia" class="flex min-h-11 items-center decoration-2 underline-offset-4 hover:underline">Experiencia</a></li>
+      <li><a href="/#contacto" class="flex min-h-11 items-center decoration-2 underline-offset-4 hover:underline">Contacto</a></li>
+      <li><a href={perfil.hojaDeVida} class="boton min-h-11! rounded-xl! px-3.5! sm:px-4!">Hoja de vida</a></li>
+    </ul>
+  </nav>
 </header>

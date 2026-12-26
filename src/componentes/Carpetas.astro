@@ -1,0 +1,235 @@
+---
+/*
+  El portafolio como lo que es: una pila de carpetas con pestañas.
+  Cada pestaña es un botón de opción, así que todo funciona sin JavaScript y con el teclado.
+*/
+import { Image } from 'astro:assets';
+import { proyectos } from '../datos/proyectos';
+---
+
+<fieldset class="carpetas sobre-color" style={`--total: ${proyectos.length}`}>
+  <legend class="sr-only">Mis proyectos</legend>
+  {
+    proyectos.map((proyecto, i) => (
+      <article class="carpeta" data-proyecto={proyecto.id} style={`--i: ${i}; --hoja: ${proyecto.color}`}>
+        <label class="pestana">
+          <input type="radio" name="carpeta" value={proyecto.id} checked={i === 0} />
+          {proyecto.nombre}
+        </label>
+        <div class="hoja">
+          <div class="foto">
+            <Image src={proyecto.foto} alt={proyecto.alt} width={200} densities={[1, 2]} quality={82} loading={i === 0 ? 'eager' : 'lazy'} />
+            <svg viewBox="0 0 22 50" aria-hidden="true">
+              <path d="M15.500 14v22a4.500 4.500 0 0 1-9 0V12a6.500 6.500 0 0 1 13 0v27a8.500 8.500 0 0 1-17 0V16" />
+            </svg>
+          </div>
+          <div class="texto">
+            <h2>{proyecto.lema}</h2>
+            <p>{proyecto.descripcion}</p>
+            <p class="hecho">{proyecto.hechoCon}</p>
+          </div>
+          <p class="botones">
+            <a href={proyecto.abrir.destino} class="boton boton-lleno">
+              {proyecto.abrir.texto}
+            </a>
+            <a href={proyecto.codigo} class="boton" aria-label={`Ver el código de ${proyecto.nombre}`}>
+              Ver el código
+            </a>
+          </p>
+        </div>
+      </article>
+    ))
+  }
+</fieldset>
+
+<style>
+  .carpetas {
+    --paso: 3.1rem; /* cuánto asoma cada carpeta por encima de la que tiene delante */
+    --pestana: 2.75rem;
+    display: grid;
+    width: 100%;
+    max-width: 40rem;
+    min-width: 0;
+    margin-inline: auto;
+    padding-bottom: calc((var(--total) - 1) * var(--paso));
+    color: #ffffff;
+  }
+
+  /* Todas ocupan el mismo sitio; --puesto dice qué tan adelante está cada una. */
+  .carpeta {
+    --puesto: var(--i);
+    z-index: var(--puesto);
+    display: grid;
+    grid-area: 1 / 1;
+    grid-template-rows: auto 1fr;
+    min-width: 0;
+    transform: translateY(calc(var(--puesto) * var(--paso)));
+    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  /* La elegida pasa adelante y las que estaban detrás de ella corren un puesto. */
+  .carpeta:has(:checked) {
+    --puesto: calc(var(--total) - 1);
+  }
+
+  .carpeta:has(:checked) ~ .carpeta {
+    --puesto: calc(var(--i) - 1);
+  }
+
+  .pestana {
+    margin-left: calc(var(--i) * var(--corrida, 15.5%) + 1rem);
+    cursor: pointer;
+  }
+
+  .pestana input {
+    position: absolute;
+    opacity: 0;
+  }
+
+  .pestana:has(:focus-visible) {
+    outline: 3px solid var(--color-tinta);
+    outline-offset: 2px;
+  }
+
+  .carpeta:not(:has(:checked)):has(.pestana:hover) {
+    translate: 0 -0.5rem;
+  }
+
+  .hoja {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: 1fr auto;
+    gap: 1.25rem 1.75rem;
+    padding: 2.25rem 2.25rem 2.5rem;
+    border-radius: 14px;
+    /* La luz del borde de arriba y los dobleces del fondo, como en una carpeta de cartón */
+    background:
+      linear-gradient(rgb(13 24 48 / 0.22) 0 0) 0 calc(100% - 9px) / 100% 1.5px no-repeat,
+      linear-gradient(rgb(13 24 48 / 0.16) 0 0) 0 calc(100% - 16px) / 100% 1.5px no-repeat,
+      linear-gradient(rgb(255 255 255 / 0.13), transparent 5rem),
+      var(--hoja);
+    box-shadow:
+      0 -4px 12px rgb(13 24 48 / 0.26),
+      0 18px 30px rgb(13 24 48 / 0.16),
+      inset 0 1.5px 0 rgb(255 255 255 / 0.32);
+  }
+
+  /* Lo que está adentro de las de atrás no se ve ni se puede tocar. */
+  .carpeta:not(:has(:checked)) .hoja > * {
+    visibility: hidden;
+  }
+
+  .texto {
+    display: grid;
+    align-content: start;
+    gap: 0.9rem;
+  }
+
+  h2 {
+    font-size: clamp(1.5rem, 1.1rem + 1.5vw, 2.125rem);
+    letter-spacing: -0.012em;
+    line-height: 1.1;
+  }
+
+  .hecho {
+    padding-top: 0.9rem;
+    border-top: 1.5px solid rgb(255 255 255 / 0.35);
+    font-weight: 600;
+  }
+
+  .botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    align-self: end;
+  }
+
+  .botones .boton {
+    padding-inline: 1.15rem;
+  }
+
+  /* La foto va cogida con un clip y se sale un poco de la carpeta. */
+  .foto {
+    position: relative;
+    grid-area: 1 / 2 / span 2;
+    width: 12.5rem;
+    margin: -1rem -3.4rem -3.4rem 0;
+    rotate: 2.5deg;
+  }
+
+  .foto :global(img) {
+    width: 100%;
+    aspect-ratio: 390 / 700;
+    border: 7px solid #ffffff;
+    border-radius: 5px;
+    object-fit: cover;
+    object-position: top;
+    box-shadow: 0 10px 22px rgb(13 24 48 / 0.38);
+  }
+
+  .foto svg {
+    position: absolute;
+    top: -1.1rem;
+    left: 44%;
+    width: 1.45rem;
+    fill: none;
+    stroke: #97a4bd;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    filter: drop-shadow(1px 1.5px 0.5px rgb(13 24 48 / 0.45));
+  }
+
+  @media (width < 40rem) {
+    .carpetas {
+      --paso: 2.9rem;
+      --corrida: 14%;
+    }
+
+    .pestana {
+      margin-left: calc(var(--i) * var(--corrida) + 0.5rem);
+      padding-inline: 0.9rem;
+    }
+
+    /* La foto queda a la derecha y el texto la rodea */
+    .hoja {
+      display: block;
+      padding: 1.6rem 1.25rem 2.25rem;
+    }
+
+    .foto {
+      float: right;
+      width: 6.75rem;
+      margin: -0.4rem -0.25rem 0.75rem 1rem;
+    }
+
+    .texto {
+      display: block;
+      align-content: normal; /* con otro valor, el texto no rodearía la foto */
+    }
+
+    .texto > * + * {
+      margin-top: 0.8rem;
+    }
+
+    .hecho {
+      clear: right;
+    }
+
+    .foto :global(img) {
+      border-width: 5px;
+    }
+
+    .foto svg {
+      width: 1.1rem;
+    }
+
+    .botones {
+      margin-top: 1.4rem;
+    }
+
+    .botones .boton {
+      padding-inline: 0.95rem;
+    }
+  }
+</style>
