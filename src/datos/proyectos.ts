@@ -3,6 +3,7 @@ import amantti from '../imagenes/amantti-cel.png';
 import barca from '../imagenes/barca-cel.png';
 import encriptador from '../imagenes/encriptador-cel.png';
 import miPlata from '../imagenes/mi-plata-inicio.png';
+import numero from '../imagenes/numero-cel.png';
 
 const GITHUB = 'https://github.com/juan-roserodev';
 const PAGINAS = 'https://juan-roserodev.github.io';
@@ -75,5 +76,18 @@ export const proyectos: Proyecto[] = [
     alt: 'El encriptador en el celular: un sobre de correo aéreo con el mensaje en clave y, debajo, las estampillas que son la clave.',
     abrir: { texto: 'Encriptar algo', destino: `${PAGINAS}/text-encryptor-js/` },
     codigo: `${GITHUB}/text-encryptor-js`,
+  },
+  {
+    id: 'numero-secreto',
+    nombre: 'Número secreto',
+    lema: 'Un número, siete intentos y una caja fuerte',
+    descripcion:
+      'Se gira la perilla y se siguen las pistas. Con siete intentos alcanza siempre, y las pruebas lo juegan con los cien números.',
+    hechoCon: 'HTML, CSS y JavaScript, sin librerías',
+    color: '#80562b',
+    foto: numero,
+    alt: 'El juego en el celular: una caja fuerte con la perilla en el 80 y el semáforo en amarillo, porque está cerca.',
+    abrir: { texto: 'Jugar', destino: `${PAGINAS}/JuegoDelNumeroSecreto/` },
+    codigo: `${GITHUB}/JuegoDelNumeroSecreto`,
   },
 ];
