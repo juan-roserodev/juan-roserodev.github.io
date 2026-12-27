@@ -60,7 +60,7 @@ Cada cambio va en una rama y entra por pull request. Al llegar a `main`, si las 
 ## Qué revisan las pruebas
 
 - Que no haya problemas de accesibilidad que axe detecte, en modo claro y oscuro.
-- Que nada se salga de la pantalla a 360, 768, 1024 y 1280 px.
+- Que nada se salga de la pantalla a 320, 360, 768, 1024 y 1280 px.
 - Que los enlaces internos, la hoja de vida y la imagen para compartir existan.
 - Que cada carpeta se abra con las flechas del teclado y enlace la demo y el código de su proyecto.
 - Que en la copia de Amantti funcione el catálogo por presupuesto y se pueda hacer un pedido de prueba.
